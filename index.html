@@ -553,7 +553,9 @@ function postToForm(data){
   if(!FORM.action || FORM.action.indexOf("PASTE_")===0) return Promise.resolve(false);
   const body = new URLSearchParams();
   ["type","ref","name","phone","address","items","when","pay","notes"].forEach(k=>{
-    if(data[k]!==undefined && data[k]!==null) body.append(k, data[k]);
+    if(data[k]===undefined || data[k]===null) return;
+    // الأرقام بتتبعت كنص عشان الصفر اللي في الأول ميضيعش في الشيت
+    body.append(k, k==="phone" ? ("'" + data[k]) : data[k]);
   });
   return fetch(FORM.action, {method:"POST", mode:"no-cors", body})
     .then(()=>true).catch(()=>false);
