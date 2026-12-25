@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حلوانى الفيروز — حلويات شرقية وغربية | طنطا</title>
+<meta name="description" content="حلوانى الفيروز — حلويات شرقية وغربية، تورت وجاتوه، طلب أونلاين وتوصيل، وحجز مناسبات. طريق طنطا – المحلة الكبري.">
+<meta name="theme-color" content="#0f8f83">
+<meta property="og:title" content="حلوانى الفيروز — طنطا">
+<meta property="og:description" content="حلويات شرقية وغربية، تورت وجاتوه. اطلب أونلاين أو احجز مناسبتك.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f8f83'/%3E%3Cpath d='M32 12c9 6 14 13 14 21a14 14 0 1 1-28 0c0-8 5-15 14-21z' fill='%23f6e7c1'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --teal:#0f8f83; --teal-d:#0b6f66; --teal-l:#e6f5f3;
+    --gold:#c19a3e; --gold-l:#f6e7c1;
+    --ink:#12302e; --muted:#5d7a77;
+    --cream:#fffaf2; --card:#ffffff; --line:#e6ecea;
+    --ok:#1f8a4c; --warn:#b45309;
+    --r:16px; --shadow:0 6px 22px rgba(16,58,55,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream); color:var(--ink);
+    font-family:"Cairo","Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+    font-size:16px; line-height:1.65; padding-bottom:76px;
+  }
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 14px}
+  /* ---------- top bar ---------- */
+  header.top{
+    position:sticky; top:0; z-index:40;
+    background:linear-gradient(180deg,#0f8f83,#0c7b71);
+    color:#fff; box-shadow:0 2px 14px rgba(9,60,55,.18);
+    padding-top:env(safe-area-inset-top);
+  }
+  .toprow{display:flex;align-items:center;gap:10px;padding:9px 14px}
+  .logo{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+  .logo svg{width:38px;height:38px;flex:0 0 auto}
+  .logo b{display:block;font-size:17px;line-height:1.2;font-weight:800;letter-spacing:.2px}
+  .logo span{display:block;font-size:11px;opacity:.86;line-height:1.3}
+  .cartbtn{
+    position:relative;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    color:#fff;border-radius:12px;padding:7px 11px;font-size:13px;font-weight:700;
+    display:flex;align-items:center;gap:6px;cursor:pointer
+  }
+  .cartbtn .n{
+    background:#fff;color:var(--teal-d);border-radius:20px;min-width:19px;height:19px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800
+  }
+  /* ---------- hero ---------- */
+  .hero{padding:18px 0 6px}
+  .hero .card{
+    background:linear-gradient(140deg,#0f8f83 0%,#127a70 55%,#0b6f66 100%);
+    color:#fff;border-radius:22px;padding:20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden
+  }
+  .hero .card:after{
+    content:"";position:absolute;inset:auto -40px -60px auto;width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle,rgba(246,231,193,.30),transparent 68%)
+  }
+  .hero h1{margin:0 0 6px;font-size:23px;line-height:1.35;font-weight:800}
+  .hero p{margin:0 0 14px;font-size:13.5px;opacity:.93}
+  .hero .btns{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+  .btn{
+    border:0;border-radius:13px;padding:11px 16px;font-size:14.5px;font-weight:800;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px
+  }
+  .btn.primary{background:var(--gold-l);color:#4a3410}
+  .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .btn.teal{background:var(--teal);color:#fff}
+  .btn.line{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
+  .btn.wa{background:#25d366;color:#06331a}
+  .btn.block{width:100%}
+  .btn:disabled{opacity:.5}
+  /* ---------- info strip ---------- */
+  .strip{display:flex;gap:8px;margin:12px 0 4px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .pill{
+    flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:8px 12px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px
+  }
+  .pill b{color:var(--ink);font-weight:700}
+  /* ---------- sections ---------- */
+  h2.sec{font-size:18px;margin:22px 0 10px;font-weight:800;display:flex;align-items:center;gap:8px}
+  h2.sec:before{content:"";width:5px;height:20px;border-radius:3px;background:var(--gold)}
+  .tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;position:sticky;top:56px;background:var(--cream);z-index:20}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 14px;
+    font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer
+  }
+  .tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .prod{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;
+    display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 10px rgba(16,58,55,.04)
+  }
+  .thumb{
+    height:78px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:34px;
+    background:linear-gradient(135deg,var(--teal-l),#fdf3e2)
+  }
+  .prod h3{margin:0;font-size:14px;font-weight:800;line-height:1.35}
+  .prod .d{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5;min-height:34px}
+  .prod .u{font-size:11px;color:var(--gold);font-weight:800}
+  .pricerow{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+  .pricetag{font-size:10.5px;background:#fff7e6;border:1px solid #f0dcb4;color:var(--warn);border-radius:8px;padding:3px 7px;font-weight:700}
+  .step{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .step button{width:30px;height:30px;border:0;background:#f3f7f6;color:var(--teal-d);font-size:17px;font-weight:800;cursor:pointer;line-height:1}
+  .step span{min-width:24px;text-align:center;font-size:13px;font-weight:800}
+  .addone{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:800;cursor:pointer}
+  /* ---------- forms ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:0 2px 10px rgba(16,58,55,.04)}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:12.5px;font-weight:800;margin-bottom:5px;color:#20433f}
+  .field .hint{font-size:11px;color:var(--muted);font-weight:500;margin-top:4px}
+  input,select,textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;font-size:15px;
+    font-family:inherit;background:#fbfdfc;color:var(--ink)
+  }
+  input:focus,select,textarea:focus{outline:0;border-color:var(--teal);background:#fff}
+  textarea{min-height:74px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .err{color:#b42318;font-size:12px;font-weight:700;margin-top:4px;display:none}
+  .bad .err{display:block}
+  .bad input,.bad select,.bad textarea{border-color:#e7a8a2;background:#fff7f6}
+  /* ---------- cart / checkout ---------- */
+  .line-item{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .line-item:last-child{border-bottom:0}
+  .line-item .nm{flex:1;font-size:13.5px;font-weight:700;line-height:1.4}
+  .line-item .nm small{display:block;color:var(--muted);font-weight:500;font-size:11px}
+  .del{background:#fff1ef;color:#b42318;border:0;border-radius:9px;padding:6px 9px;font-size:12px;font-weight:800;cursor:pointer}
+  .empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+  .totals{background:#f7fbfa;border:1px dashed #cfe3df;border-radius:12px;padding:11px 12px;margin-top:12px;font-size:13px}
+  .totals .row{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+  .totals .row b{font-weight:800}
+  .pay{background:linear-gradient(160deg,#f4fbf9,#fdf7ea);border:1.5px solid #cfe3df;border-radius:14px;padding:13px;margin-top:12px}
+  .pay h4{margin:0 0 8px;font-size:14.5px;font-weight:800;display:flex;gap:7px;align-items:center}
+  .num{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1.5px dashed var(--teal);
+    border-radius:11px;padding:10px 12px;margin:7px 0
+  }
+  .num b{font-size:19px;letter-spacing:1.2px;font-family:"Segoe UI",Tahoma,sans-serif;direction:ltr}
+  .copy{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer}
+  .refbox{background:#0f8f83;color:#fff;border-radius:12px;padding:11px 13px;margin:10px 0;text-align:center}
+  .refbox small{display:block;font-size:11.5px;opacity:.85}
+  .refbox b{font-size:20px;letter-spacing:1.5px;font-family:"Segoe UI",Tahoma,sans-serif;direction:ltr;display:block;margin-top:2px}
+  ol.steps{margin:8px 0 0;padding-inline-start:18px;font-size:12.5px;color:#2c4b47}
+  ol.steps li{margin-bottom:4px}
+  /* ---------- bottom bar ---------- */
+  .tabbar{
+    position:fixed;bottom:0;left:0;right:0;z-index:50;background:#fff;border-top:1px solid var(--line);
+    display:flex;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 14px rgba(16,58,55,.06)
+  }
+  .tabbar button{
+    flex:1;background:0;border:0;padding:9px 4px 7px;font-size:11px;font-weight:800;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;position:relative
+  }
+  .tabbar button .ico{font-size:19px;line-height:1}
+  .tabbar button.on{color:var(--teal-d)}
+  .tabbar .badge{
+    position:absolute;top:5px;inset-inline-end:calc(50% - 22px);background:#e0574a;color:#fff;
+    font-size:10px;border-radius:20px;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center;padding:0 4px
+  }
+  .view{display:none}
+  .view.on{display:block}
+  .back{background:0;border:0;color:var(--teal-d);font-weight:800;font-size:13.5px;padding:12px 0 4px;cursor:pointer;display:flex;align-items:center;gap:5px}
+  .note{font-size:11.5px;color:var(--muted);background:#f6f8f7;border-radius:10px;padding:9px 11px;margin-top:10px;line-height:1.6}
+  .note b{color:#8a5a12}
+  .success{text-align:center;padding:18px 8px}
+  .success .tick{font-size:44px;line-height:1}
+  .success h3{margin:6px 0 4px;font-size:19px}
+  .success p{margin:0;color:var(--muted);font-size:13px}
+  footer.ft{text-align:center;color:var(--muted);font-size:11.5px;padding:22px 10px 10px;line-height:1.8}
+  footer.ft a{color:var(--teal-d);font-weight:700;text-decoration:none}
+  .toast{
+    position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(20px);background:#12302e;color:#fff;
+    padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transition:.25s;z-index:90;pointer-events:none
+  }
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(min-width:560px){ .grid{grid-template-columns:1fr 1fr 1fr} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="toprow">
+    <div class="logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="15" fill="#ffffff" opacity=".14"/>
+        <path d="M32 11c9.4 6.2 14.6 13.4 14.6 21.4A14.6 14.6 0 0 1 17.4 32.4C17.4 24.4 22.6 17.2 32 11z" fill="#f6e7c1"/>
+        <path d="M32 22c3.6 2.6 5.6 5.4 5.6 8.6a5.6 5.6 0 1 1-11.2 0c0-3.2 2-6 5.6-8.6z" fill="#0f8f83"/>
+        <circle cx="32" cy="50" r="3.1" fill="#f6e7c1"/>
+      </svg>
+      <div>
+        <b>حلوانى الفيروز</b>
+        <span>حلويات شرقية وغربية · طنطا</span>
+      </div>
+    </div>
+    <button class="cartbtn" onclick="go('cart')">
+      <span>🛒</span><span>السلة</span><span class="n" id="cartN">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section class="view on" id="v-home">
+    <div class="hero">
+      <div class="card">
+        <h1>حلويات الفيروز.. طازة كل يوم</h1>
+        <p>شرقي وغربي، تورت وجاتوه. اطلب أونلاين والتوصيل يوصلك، أو احجز حلويات مناسبتك قبلها.</p>
+        <div class="btns">
+          <button class="btn primary" onclick="scrollTo(0,420)">اطلب دلوقتي</button>
+          <button class="btn ghost" onclick="go('booking')">احجز مناسبة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div class="pill">📍 <b>طريق طنطا – المحلة الكبري</b></div>
+      <div class="pill">🛵 <b>توصيل</b> لطنطا والمناطق المجاورة</div>
+      <div class="pill">📞 <b>01206984448</b></div>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+
+    <h2 class="sec">التوصيل والدفع</h2>
+    <div class="card">
+      <div style="font-size:13.5px;line-height:1.9">
+        <b>التوصيل:</b> بنوصّل لطنطا والمناطق اللي حواليها. رسوم التوصيل بتتحدد حسب المنطقة، والمحل بيأكدها معاك في المكالمة.<br>
+        <b>الدفع:</b> محفظة إلكترونية أو إنستاباي على <b>01206984448</b>، أو كاش عند الاستلام.<br>
+        <b>الأسعار:</b> مش منشورة للمحل، فكل طلب بيتبعت وفيه الأصناف والكميات، والمحل بيرد عليك بالسعر النهائي قبل ما تنفّذ.
+      </div>
+    </div>
+
+    <h2 class="sec">العنوان</h2>
+    <div class="card" style="font-size:13.5px;line-height:1.9">
+      حلوانى الفيروز — طريق طنطا – المحلة الكبري، طنطا، الغربية.<br>
+      <a class="btn line" style="margin-top:8px" href="https://www.google.com/maps/search/?api=1&amp;query=30.8595647,31.0718485" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+    </div>
+
+    <footer class="ft">
+      حلوانى الفيروز · طنطا · <a href="tel:01206984448">01206984448</a><br>
+      <span id="ftnote"></span>
+    </footer>
+  </section>
+
+  <!-- ================= CART ================= -->
+  <section class="view" id="v-cart">
+    <button class="back" onclick="go('home')">‹ رجوع للحلويات</button>
+    <h2 class="sec">السلة</h2>
+    <div class="card" id="cartList"></div>
+    <div id="cartFoot" hidden>
+      <div class="totals">
+        <div class="row"><span>عدد الأصناف</span><b id="tItems">0</b></div>
+        <div class="row"><span>الإجمالي</span><b>يتحدد بعد تأكيد المحل</b></div>
+      </div>
+      <div class="note">الأسعار مش منشورة للمحل، فبنبعت الطلب وبيرد عليك المحل بالسعر النهائي (ومعاه رسوم التوصيل) قبل ما تحوّل أي مبلغ.</div>
+      <button class="btn teal block" style="margin-top:12px" onclick="go('checkout')">كمّل الطلب</button>
+    </div>
+  </section>
+
+  <!-- ================= CHECKOUT ================= -->
+  <section class="view" id="v-checkout">
+    <button class="back" onclick="go('cart')">‹ رجوع للسلة</button>
+    <h2 class="sec">بيانات التوصيل</h2>
+    <form class="card" id="fCheckout" novalidate>
+      <div class="field" id="w-name"><label>الاسم *</label><input name="name" autocomplete="name" placeholder="اسمك"><div class="err">اكتب اسمك</div></div>
+      <div class="field" id="w-phone"><label>رقم الموبايل *</label><input name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><div class="err">اكتب رقم موبايل صح (11 رقم)</div></div>
+      <div class="two">
+        <div class="field" id="w-area"><label>المنطقة *</label><input name="area" placeholder="مثال: سبرباي"><div class="err">اكتب المنطقة</div></div>
+        <div class="field"><label>الشارع / علامة مميزة</label><input name="street" placeholder="الشارع أو علامة قريبة"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label>العمارة / الدور</label><input name="bldg" placeholder="مثال: ٥ - الدور ٣"></div>
+        <div class="field" id="w-when"><label>وقت التوصيل *</label><input name="when" type="datetime-local"><div class="err">اختار وقت التوصيل</div></div>
+      </div>
+      <div class="field"><label>طريقة الدفع</label>
+        <select name="pay">
+          <option>محفظة إلكترونية (فودافون كاش)</option>
+          <option>إنستاباي</option>
+          <option>كاش عند الاستلام</option>
+        </select>
+      </div>
+      <div class="field"><label>ملاحظات</label><textarea name="notes" placeholder="مثال: اكتب على التورتة اسم، أو سيبها على الباب"></textarea></div>
+      <div class="note" id="coSummary"></div>
+      <button class="btn teal block" style="margin-top:12px" type="submit">تأكيد الطلب</button>
+    </form>
+  </section>
+
+  <!-- ================= BOOKING ================= -->
+  <section class="view" id="v-booking">
+    <button class="back" onclick="go('home')">‹ رجوع</button>
+    <h2 class="sec">حجز مناسبة</h2>
+    <form class="card" id="fBooking" novalidate>
+      <div class="field"><label>نوع المناسبة</label>
+        <select name="occasion">
+          <option>عيد ميلاد</option><option>فرح / خطوبة</option><option>سبوع</option>
+          <option>مناسبة عمل</option><option>لمة عائلية</option><option>أخرى</option>
+        </select>
+      </div>
+      <div class="two">
+        <div class="field" id="w-bname"><label>الاسم *</label><input name="name" autocomplete="name" placeholder="اسمك"><div class="err">اكتب اسمك</div></div>
+        <div class="field" id="w-bphone"><label>الموبايل *</label><input name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><div class="err">اكتب رقم صح (11 رقم)</div></div>
+      </div>
+      <div class="two">
+        <div class="field" id="w-date"><label>تاريخ المناسبة *</label><input name="date" type="date"><div class="err">اختار التاريخ</div></div>
+        <div class="field" id="w-time"><label>وقت الاستلام *</label><input name="time" type="time"><div class="err">اختار الوقت</div></div>
+      </div>
+      <div class="field" id="w-what"><label>عايز إيه؟ *</label><textarea name="what" placeholder="مثال: تورتة مقاس ٢٨ شوكولاتة، و٢ كيلو حلويات شرقي مشكل، وعدد الضيوف ٢٥"><div class="err">اكتب المطلوب</div></div>
+      <div class="two">
+        <div class="field"><label>الاستلام</label><select name="how"><option>استلام من المحل</option><option>توصيل</option></select></div>
+        <div class="field" id="w-bwhen"><label>وقت التوصيل (لو توصيل)</label><input name="when" type="datetime-local"></div>
+      </div>
+      <div class="field"><label>العنوان (لو توصيل)</label><input name="addr" placeholder="المنطقة والشارع"></div>
+      <div class="field"><label>ملاحظات</label><textarea name="notes" placeholder="كتابة على التورتة، ألوان، حساسية مكسرات..."></textarea></div>
+      <div class="note">الحجز بيتبعت للمحل، ويرجعلك تأكيد على واتساب بالمتاح والسعر.</div>
+      <button class="btn teal block" style="margin-top:12px" type="submit">تأكيد الحجز</button>
+    </form>
+  </section>
+
+  <!-- ================= DONE ================= -->
+  <section class="view" id="v-done">
+    <div class="card">
+      <div class="success">
+        <div class="tick">✅</div>
+        <h3 id="doneTitle">تم</h3>
+        <p id="doneSub"></p>
+      </div>
+      <div class="refbox"><small>رقم الطلب — اكتبه في ملاحظات التحويل</small><b id="doneRef">—</b></div>
+      <div id="doneList" style="font-size:13px;line-height:1.9;margin-bottom:8px"></div>
+
+      <div class="pay">
+        <h4>💳 الدفع بتحويل محفظة أو إنستاباي</h4>
+        <div style="font-size:12.5px;color:#3a5b57;margin-bottom:4px">حوّل على رقم المحل:</div>
+        <div class="num"><b id="payNum">01206984448</b><button class="copy" onclick="copyNum(this)">نسخ</button></div>
+        <div style="font-size:12.5px;color:#3a5b57">
+          <b>فودافون كاش:</b> حوّل على نفس الرقم من تطبيق المحفظة.<br>
+          <b>إنستاباي:</b> اختار تحويل لرقم موبايل واكتب <span dir="ltr">01206984448</span>.
+        </div>
+        <ol class="steps">
+          <li>استنى مكالمة أو رسالة من المحل بالسعر النهائي.</li>
+          <li>حوّل المبلغ على الرقم اللي فوق.</li>
+          <li>اكتب رقم الطلب <b id="ref2">—</b> في خانة الملاحظات/الوصف.</li>
+          <li>ابعت صورة التحويل على واتساب المحل.</li>
+        </ol>
+      </div>
+
+      <div class="note" id="doneNote"></div>
+      <a class="btn wa block" style="margin-top:12px" id="waBtn" target="_blank" rel="noopener">ابعته على واتساب المحل</a>
+      <button class="btn line block" style="margin-top:8px" onclick="go('home')">رجوع للحلويات</button>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabbar">
+  <button data-tab="home" class="on" onclick="go('home')"><span class="ico">🍰</span>الحلويات</button>
+  <button data-tab="cart" onclick="go('cart')"><span class="ico">🛒</span>السلة<span class="badge" id="tabBadge" hidden>0</span></button>
+  <button data-tab="booking" onclick="go('booking')"><span class="ico">📅</span>حجز</button>
+  <button data-tab="call"><span class="ico">📞</span><a href="tel:01206984448" style="text-decoration:none;color:inherit">اتصل</a></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== إعدادات ================== */
+const SHOP = {
+  name: "حلوانى الفيروز",
+  phone: "01206984448",
+  wa: "201206984448",
+  maps: "https://www.google.com/maps/search/?api=1&query=30.8595647,31.0718485"
+};
+/* الطلبات بتتسجل في شيت جوجل عن طريق تطبيق Apps Script */
+const FORM = {
+  action: "https://script.google.com/macros/s/AKfycbzl_jlJPoDucCuinWw4KeWlTpwpCwBQ4WmlGDq7j2wmwJgT_TfEti7TXg3knapRHE8K_A/exec"
+};
+
+/* ================== المنتجات ================== */
+const CATS = [
+  {id:"tort",   name:"تورت",        emoji:"🎂"},
+  {id:"gateau", name:"جاتوه",       emoji:"🧁"},
+  {id:"sharqi", name:"شرقي",        emoji:"🥮"},
+  {id:"gharbi", name:"غربي",        emoji:"🍰"},
+  {id:"box",    name:"مناسبات وبوكسات", emoji:"🎁"}
+];
+
+const PRODUCTS = [
+  // تورت
+  {id:"t1", cat:"tort", name:"تورتة شوكولاتة", d:"طبقات كيك شوكولاتة وكريمة", u:"مقاس ٢٦ / ٢٨", e:"🎂"},
+  {id:"t2", cat:"tort", name:"تورتة فواكه", d:"كيك وكريمة وفواكه طازة", u:"مقاس ٢٦ / ٢٨", e:"🍓"},
+  {id:"t3", cat:"tort", name:"تورتة نص فواكه نص شوكولاتة", d:"نصين في تورتة واحدة", u:"مقاس ٢٨", e:"🎂"},
+  {id:"t4", cat:"tort", name:"تورتة مانجا", d:"كيك وكريمة ومانجا", u:"مقاس ٢٦ / ٢٨", e:"🥭"},
+  {id:"t5", cat:"tort", name:"تورتة ريد فيلفيت", d:"كيك أحمر مع كريمة جبن", u:"مقاس ٢٦", e:"❤️"},
+  {id:"t6", cat:"tort", name:"تورتة عيد ميلاد بالكتابة", d:"مع كتابة الاسم وشموع", u:"مقاس ٢٦ / ٢٨", e:"🎉"},
+  // جاتوه
+  {id:"g1", cat:"gateau", name:"جاتوه لوكس", d:"دستة قطع مشكلة", u:"دستة / قطعة", e:"🧁"},
+  {id:"g2", cat:"gateau", name:"جاتوه سوبر", d:"دستة قطع مشكلة أكبر", u:"دستة / قطعة", e:"🧁"},
+  {id:"g3", cat:"gateau", name:"تشيز كيك", d:"تشيز كيك بارد", u:"قطعة / تورتة صغيرة", e:"🍰"},
+  {id:"g4", cat:"gateau", name:"بسبوسة لوتس", d:"بسبوسة بكريمة اللوتس", u:"صينية / قطعة", e:"🍮"},
+  {id:"g5", cat:"gateau", name:"مولتن كيك", d:"كيك شوكولاتة سايحة", u:"قطعة", e:"🍫"},
+  {id:"g6", cat:"gateau", name:"بولة جاتوه", d:"جاتوه في بولة بكريمة", u:"بولة", e:"🥣"},
+  // شرقي
+  {id:"s1", cat:"sharqi", name:"بسبوسة سادة", d:"بسبوسة بالسمن والقطر", u:"كيلو", e:"🍯"},
+  {id:"s2", cat:"sharqi", name:"بسبوسة بالقشطة", d:"بسبوسة محشية قشطة", u:"كيلو", e:"🥛"},
+  {id:"s3", cat:"sharqi", name:"بسبوسة مكسرات", d:"بسبوسة بالبندق واللوز", u:"كيلو", e:"🌰"},
+  {id:"s4", cat:"sharqi", name:"زلابية", d:"زلابية مقرمشة بالقطر", u:"كيلو", e:"🍩"},
+  {id:"s5", cat:"sharqi", name:"بلح الشام", d:"بلح الشام بالقطر", u:"كيلو", e:"🌙"},
+  {id:"s6", cat:"sharqi", name:"كنافة بالمكسرات", d:"كنافة محشية مكسرات", u:"كيلو", e:"🥮"},
+  {id:"s7", cat:"sharqi", name:"كنافة نابلسية", d:"كنافة بالجبنة والقطر", u:"كيلو", e:"🧀"},
+  {id:"s8", cat:"sharqi", name:"جلاش بالمكسرات", d:"جلاش محشي مكسرات", u:"كيلو", e:"🥮"},
+  {id:"s9", cat:"sharqi", name:"بقلاوة", d:"بقلاوة بالفستق", u:"كيلو", e:"🥜"},
+  {id:"s10",cat:"sharqi", name:"حلاوة المولد", d:"حلاوة مولد بالمكسرات", u:"كيلو", e:"🎊"},
+  {id:"s11",cat:"sharqi", name:"مشكل شرقي", d:"تشكيلة شرقي عادي", u:"نص كيلو / كيلو", e:"🍬"},
+  {id:"s12",cat:"sharqi", name:"مشكل شرقي لوكس", d:"تشكيلة شرقي فاخر", u:"نص كيلو / كيلو", e:"🍬"},
+  // غربي
+  {id:"w1", cat:"gharbi", name:"بيتي فور", d:"بيتي فور مشكل", u:"كيلو", e:"🍪"},
+  {id:"w2", cat:"gharbi", name:"إكلير", d:"إكلير شوكولاتة", u:"دستة / كيلو", e:"🍫"},
+  {id:"w3", cat:"gharbi", name:"تارت فواكه", d:"تارت صغير بالفواكه", u:"قطعة / دستة", e:"🍑"},
+  {id:"w4", cat:"gharbi", name:"بروفيترول", d:"كرات شو بالكريمة", u:"دستة / كيلو", e:"🍩"},
+  {id:"w5", cat:"gharbi", name:"موس شوكولاتة", d:"موس بارد بالشوكولاتة", u:"كوب", e:"🍨"},
+  {id:"w6", cat:"gharbi", name:"كيك شوكولاتة", d:"كيك إسفنجي شوكولاتة", u:"قطعة / كيكة", e:"🍫"},
+  {id:"w7", cat:"gharbi", name:"كيك عسل", d:"كيك بالعسل والمكسرات", u:"كيلو", e:"🍯"},
+  {id:"w8", cat:"gharbi", name:"دانش / كرواسون", d:"مخبوزات حلوة", u:"قطعة", e:"🥐"},
+  // بوكسات
+  {id:"b1", cat:"box", name:"بوكس مناسبات", d:"تشكيلة حلويات في بوكس هدية", u:"بوكس", e:"🎁"},
+  {id:"b2", cat:"box", name:"صينية مشكلة", d:"صينية حلويات مشكلة للمناسبات", u:"صينية", e:"🍽️"},
+  {id:"b3", cat:"box", name:"بوكس هدية صغير", d:"بوكس صغير للإهداء", u:"بوكس", e:"💝"},
+  {id:"b4", cat:"box", name:"تورتة + حلويات (باكدج)", d:"تورتة مع تشكيلة شرقي", u:"باكدج", e:"🎂"}
+];
+
+/* ================== الحالة ================== */
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("fz_cart")||"{}") } catch(e){ cart = {} }
+let activeCat = "tort";
+let lastOrder = null;
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const money = n => n.toLocaleString("ar-EG");
+
+function saveCart(){ try{ localStorage.setItem("fz_cart", JSON.stringify(cart)) }catch(e){} }
+function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0) }
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("on"),1800);
+}
+
+/* ================== التنقل ================== */
+function go(view){
+  $$(".view").forEach(v=>v.classList.remove("on"));
+  const map = {home:"v-home", cart:"v-cart", checkout:"v-checkout", booking:"v-booking", done:"v-done"};
+  const el = document.getElementById(map[view] || "v-home");
+  if(el) el.classList.add("on");
+  $$(".tabbar button").forEach(b=>b.classList.toggle("on", b.dataset.tab===view));
+  window.scrollTo({top:0,behavior:"instant"});
+  if(view==="cart") renderCart();
+  if(view==="checkout") renderSummary();
+}
+
+/* ================== الكتالوج ================== */
+function renderTabs(){
+  $("#tabs").innerHTML = CATS.map(c=>
+    `<button class="tab ${c.id===activeCat?"on":""}" onclick="setCat('${c.id}')">${c.emoji} ${c.name}</button>`
+  ).join("");
+}
+function setCat(id){ activeCat = id; renderTabs(); renderGrid(); }
+function renderGrid(){
+  const list = PRODUCTS.filter(p=>p.cat===activeCat);
+  $("#grid").innerHTML = list.map(p=>{
+    const q = cart[p.id]||0;
+    return `<div class="prod">
+      <div class="thumb">${p.e}</div>
+      <h3>${p.name}</h3>
+      <p class="d">${p.d}</p>
+      <div class="u">${p.u}</div>
+      <div class="pricerow">
+        <span class="pricetag">السعر عند التأكيد</span>
+        ${q>0
+          ? `<div class="step"><button onclick="dec('${p.id}')">−</button><span>${money(q)}</span><button onclick="inc('${p.id}')">+</button></div>`
+          : `<button class="addone" onclick="inc('${p.id}')">أضف +</button>`}
+      </div>
+    </div>`;
+  }).join("");
+}
+function inc(id){ cart[id]=(cart[id]||0)+1; afterCart(); }
+function dec(id){ cart[id]=(cart[id]||0)-1; if(cart[id]<=0) delete cart[id]; afterCart(); }
+function del(id){ delete cart[id]; afterCart(); }
+function afterCart(){ saveCart(); renderGrid(); renderCart(); updateBadges(); }
+
+function updateBadges(){
+  const n = cartCount();
+  $("#cartN").textContent = money(n);
+  const b = $("#tabBadge");
+  b.textContent = money(n); b.hidden = n===0;
+}
+
+/* ================== السلة ================== */
+function cartLines(){
+  return Object.keys(cart).map(id=>{
+    const p = PRODUCTS.find(x=>x.id===id);
+    return p ? {p, q:cart[id]} : null;
+  }).filter(Boolean);
+}
+function renderCart(){
+  const lines = cartLines();
+  const box = $("#cartList");
+  if(!lines.length){
+    box.innerHTML = `<div class="empty">السلة فاضية.<br>اختار من الحلويات وابدأ طلبك 🍰</div>`;
+    $("#cartFoot").hidden = true;
+    return;
+  }
+  box.innerHTML = lines.map(({p,q})=>`
+    <div class="line-item">
+      <div class="nm">${p.name}<small>${p.u}</small></div>
+      <div class="step"><button onclick="dec('${p.id}')">−</button><span>${money(q)}</span><button onclick="inc('${p.id}')">+</button></div>
+      <button class="del" onclick="del('${p.id}')">حذف</button>
+    </div>`).join("");
+  $("#tItems").textContent = money(cartCount());
+  $("#cartFoot").hidden = false;
+}
+function renderSummary(){
+  const lines = cartLines();
+  $("#coSummary").innerHTML = lines.length
+    ? "<b>طلبك:</b><br>" + lines.map(({p,q})=>`• ${p.name} — ${money(q)} × ${p.u}`).join("<br>")
+    : "السلة فاضية.";
+}
+
+/* ================== الدفع ================== */
+function copyNum(btn){
+  const t = SHOP.phone;
+  const done = ()=>{ btn.textContent="اتنسخ ✓"; setTimeout(()=>btn.textContent="نسخ",1500); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done).catch(()=>{ fallbackCopy(t); done(); });
+  } else { fallbackCopy(t); done(); }
+}
+function fallbackCopy(t){
+  const i = document.createElement("input"); i.value = t; document.body.appendChild(i);
+  i.select(); try{ document.execCommand("copy") }catch(e){} document.body.removeChild(i);
+}
+
+/* ================== الإرسال ================== */
+function makeRef(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,"0");
+  const rnd = Math.random().toString(36).slice(2,5).toUpperCase();
+  return `FZ-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${rnd}`;
+}
+function postToForm(data){
+  if(!FORM.action || FORM.action.indexOf("PASTE_")===0) return Promise.resolve(false);
+  const body = new URLSearchParams();
+  ["type","ref","name","phone","address","items","when","pay","notes"].forEach(k=>{
+    if(data[k]!==undefined && data[k]!==null) body.append(k, data[k]);
+  });
+  return fetch(FORM.action, {method:"POST", mode:"no-cors", body})
+    .then(()=>true).catch(()=>false);
+}
+function waText(o){
+  const L = [];
+  L.push(`طلب جديد من موقع ${SHOP.name}`);
+  L.push(`رقم الطلب: ${o.ref}`);
+  L.push(`النوع: ${o.type}`);
+  L.push(`الاسم: ${o.name}`);
+  L.push(`الموبايل: ${o.phone}`);
+  if(o.address) L.push(`العنوان: ${o.address}`);
+  if(o.when) L.push(`الوقت: ${o.when}`);
+  if(o.pay) L.push(`الدفع: ${o.pay}`);
+  if(o.items) L.push("الطلب:\n" + o.items);
+  if(o.notes) L.push(`ملاحظات: ${o.notes}`);
+  return L.join("\n");
+}
+
+function showDone(o){
+  lastOrder = o;
+  $("#doneTitle").textContent = o.type==="حجز مناسبة" ? "وصلنا حجزك" : "وصلنا طلبك";
+  $("#doneSub").textContent = "المحل هيكلمك على " + o.phone + " يأكد المتاح والسعر.";
+  $("#doneRef").textContent = o.ref;
+  $("#ref2").textContent = o.ref;
+  $("#doneList").innerHTML = o.items
+    ? o.items.split("\n").map(l=>"• "+l).join("<br>")
+    : "";
+  $("#doneNote").innerHTML = o.type==="حجز مناسبة"
+    ? "<b>ملاحظة:</b> الحجز مبدئي لحد ما المحل يأكد المتاح. لو المناسبة قريبة، ابعت الحجز على واتساب كمان."
+    : "<b>ملاحظة:</b> الأسعار بتتأكد من المحل، فمتوصّلش أي مبلغ غير بعد ما المحل يرد عليك بالسعر النهائي.";
+  $("#waBtn").href = "https://wa.me/" + SHOP.wa + "?text=" + encodeURIComponent(waText(o));
+  go("done");
+}
+
+/* ================== الفاليديشن ================== */
+function setBad(wrapId, bad){ const w = document.getElementById(wrapId); if(w) w.classList.toggle("bad", !!bad); }
+function okPhone(v){ return /^01[0-9]{9}$/.test(String(v||"").replace(/[^0-9]/g,"")); }
+
+$("#fCheckout").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  const f = ev.target;
+  const v = k => (f.elements[k].value||"").trim();
+  const lines = cartLines();
+  if(!lines.length){ toast("السلة فاضية"); go("cart"); return; }
+
+  const name=v("name"), phone=v("phone"), area=v("area"), when=v("when");
+  let bad=false;
+  setBad("w-name", !name); if(!name) bad=true;
+  setBad("w-phone", !okPhone(phone)); if(!okPhone(phone)) bad=true;
+  setBad("w-area", !area); if(!area) bad=true;
+  setBad("w-when", !when); if(!when) bad=true;
+  if(bad){ toast("راجع الحقول المطلوبة"); return; }
+
+  const ref = makeRef();
+  const address = [area, v("street"), v("bldg")].filter(Boolean).join(" - ");
+  const items = lines.map(({p,q})=>`${p.name} — ${q} ${p.u}`).join("\n");
+  const whenTxt = when ? when.replace("T"," الساعة ") : "";
+  const o = {
+    type:"طلب توصيل", ref, name, phone, address,
+    items, when: whenTxt, pay: v("pay"), notes: v("notes")
+  };
+  postToForm(o);
+  cart = {}; saveCart(); afterCart();
+  showDone(o);
+});
+
+$("#fBooking").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  const f = ev.target;
+  const v = k => (f.elements[k].value||"").trim();
+  const name=v("name"), phone=v("phone"), date=v("date"), time=v("time"), what=v("what");
+  let bad=false;
+  setBad("w-bname", !name); if(!name) bad=true;
+  setBad("w-bphone", !okPhone(phone)); if(!okPhone(phone)) bad=true;
+  setBad("w-date", !date); if(!date) bad=true;
+  setBad("w-time", !time); if(!time) bad=true;
+  setBad("w-what", !what); if(!what) bad=true;
+  if(bad){ toast("راجع الحقول المطلوبة"); return; }
+
+  const ref = makeRef();
+  const how = v("how");
+  const addr = how==="توصيل" ? v("addr") : "استلام من المحل";
+  const whenTxt = (date||"") + " الساعة " + (time||"") + (v("when") ? " (توصيل: "+v("when").replace("T"," ")+")" : "");
+  const o = {
+    type:"حجز مناسبة", ref, name, phone, address: addr,
+    items: v("occasion") + "\n" + what,
+    when: whenTxt, pay: "—", notes: v("notes")
+  };
+  postToForm(o);
+  showDone(o);
+});
+
+/* ================== init ================== */
+renderTabs(); renderGrid(); renderCart(); updateBadges(); renderSummary();
+$("#ftnote").textContent = "الأسعار والميعاد بيتأكدوا من المحل. " + new Date().getFullYear();
+</script>
+</body>
+</html>
