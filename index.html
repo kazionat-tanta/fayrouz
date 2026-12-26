@@ -205,7 +205,7 @@
   .offer .now{font-size:22px;font-weight:900;color:#ffe9b8;line-height:1.1}
   .offer .now small{font-size:11px;font-weight:700;color:#fff;opacity:.92}
   .offer .was{font-size:12px;text-decoration:line-through;color:#ffcfc0}
-  .offer .save{font-size:10.5px;background:#ffe9b8;color:#7d1b3a;font-weight:900;padding:2px 8px;border-radius:20px}
+  .offer .save,.offer .lbl{font-size:10.5px;background:#ffe9b8;color:#7d1b3a;font-weight:900;padding:2px 8px;border-radius:20px}
   .offer .ofnote{margin:8px 13px 0;font-size:10.5px;line-height:1.5;color:#ffe0d2;position:relative;z-index:1}
   .offer .ofbtn{display:block;width:calc(100% - 26px);margin:10px 13px 12px;padding:12px;border:0;border-radius:12px;
     background:#fff;color:#8e1d3f;font-size:14px;font-weight:900;cursor:pointer;position:relative;z-index:1}
@@ -414,8 +414,10 @@ const FORM = {
   action: "https://script.google.com/macros/s/AKfycbzl_jlJPoDucCuinWw4KeWlTpwpCwBQ4WmlGDq7j2wmwJgT_TfEti7TXg3knapRHE8K_A/exec"
 };
 
-/* ====== عرض اليوم — عدّل السطر ده بس لتغيير العرض ====== */
-const OFFER = { id:"offer1", name:"عرض اليوم: نص كيلو مشكل شرقي + بوكس شيكولاته هدايا", d:"تشكيلة شرقي مشكل + بوكس شيكولاته مشكل — مناسب للزيارات والهدايا", was:500, p:399, img:"https://images.pexels.com/photos/17517617/pexels-photo-17517617.jpeg?auto=compress&cs=tinysrgb&w=600" };
+/* ====== عرض اليوم — عدّل السطر ده بس لتغيير العرض ======
+   السعر هنا «مقترح» ومفيش سعر قديم مشطوب. لو المحل بعت عرض حقيقي بسعر قبل/بعد،
+   ضيف was:<السعر القديم> هنا وهيظهر مشطوب مع شيب «وفّر» أوتوماتيك. ====== */
+const OFFER = { id:"offer1", name:"عرض اليوم: نص كيلو مشكل شرقي + بوكس شيكولاته هدايا", d:"تشكيلة شرقي مشكل + بوكس شيكولاته مشكل — مناسب للزيارات والهدايا", p:399, img:"https://images.pexels.com/photos/17517617/pexels-photo-17517617.jpeg?auto=compress&cs=tinysrgb&w=600" };
 
 /* ================== المنتجات ================== */
 const CATS = [
@@ -708,12 +710,13 @@ function renderOffer(){
         '<p class="ofd">'+OFFER.d+'</p>'+
         '<div class="ofp">'+
           '<span class="now">'+money(OFFER.p)+' <small>ج.م</small></span>'+
+          '<span class="lbl">سعر مقترح</span>'+
           (OFFER.was? '<span class="was">'+money(OFFER.was)+' ج.م</span>' : '')+
           (save? '<span class="save">وفّر '+money(save)+' ج.م</span>' : '')+
         '</div>'+
       '</div>'+
     '</div>'+
-    '<div class="ofnote">سعر مقترح — المحل بيأكد السعر النهائي ورسوم التوصيل قبل أي تحويل.</div>'+
+    '<div class="ofnote">المحل بيأكد السعر النهائي ورسوم التوصيل قبل أي تحويل.</div>'+
     '<button class="ofbtn" onclick="addOffer()">اطلبه — ضيفه للسلة</button>';
 }
 function addOffer(){ inc(OFFER.id); toast("اتضاف عرض اليوم للسلة ✓"); }
