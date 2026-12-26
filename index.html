@@ -182,6 +182,34 @@
     padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transition:.25s;z-index:90;pointer-events:none
   }
   .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* ---------- عرض اليوم ---------- */
+  .offer{
+    margin:12px 0 6px;border-radius:18px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#7d1b3a 0%,#a8262f 58%,#c9762b 100%);
+    color:#fff;box-shadow:0 10px 26px rgba(125,27,58,.26);
+    border:1px solid rgba(246,231,193,.45)
+  }
+  .offer:before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 90% -20%,rgba(246,231,193,.38),transparent 58%)}
+  .offer .ofhead{display:flex;align-items:center;gap:8px;padding:10px 13px 0;position:relative;z-index:1}
+  .offer .ofhead b{font-size:12.5px;background:rgba(0,0,0,.24);border:1px solid rgba(246,231,193,.55);
+    color:#ffe9b8;padding:3px 10px;border-radius:20px}
+  .offer .ofhead span{font-size:10.5px;color:#ffdccd}
+  .offer .ofbody{display:flex;gap:11px;padding:9px 13px 0;position:relative;z-index:1}
+  .offer img{width:94px;height:94px;flex:0 0 auto;border-radius:14px;object-fit:cover;
+    border:2px solid rgba(255,255,255,.5);background:#7d1b3a}
+  .offer .ofinfo{min-width:0;flex:1}
+  .offer h3{margin:0 0 3px;font-size:15px;line-height:1.35;color:#fff;font-weight:900}
+  .offer .ofd{margin:0;font-size:11.5px;line-height:1.5;color:#ffe3d6}
+  .offer .ofp{display:flex;align-items:baseline;gap:7px;margin-top:7px;flex-wrap:wrap}
+  .offer .now{font-size:22px;font-weight:900;color:#ffe9b8;line-height:1.1}
+  .offer .now small{font-size:11px;font-weight:700;color:#fff;opacity:.92}
+  .offer .was{font-size:12px;text-decoration:line-through;color:#ffcfc0}
+  .offer .save{font-size:10.5px;background:#ffe9b8;color:#7d1b3a;font-weight:900;padding:2px 8px;border-radius:20px}
+  .offer .ofnote{margin:8px 13px 0;font-size:10.5px;line-height:1.5;color:#ffe0d2;position:relative;z-index:1}
+  .offer .ofbtn{display:block;width:calc(100% - 26px);margin:10px 13px 12px;padding:12px;border:0;border-radius:12px;
+    background:#fff;color:#8e1d3f;font-size:14px;font-weight:900;cursor:pointer;position:relative;z-index:1}
+  .offer .ofbtn:active{transform:scale(.99)}
   @media(min-width:560px){ .grid{grid-template-columns:1fr 1fr 1fr} }
 </style>
 </head>
@@ -211,6 +239,8 @@
 
   <!-- ================= HOME ================= -->
   <section class="view on" id="v-home">
+    <div class="offer" id="offerBox"></div>
+
     <div class="hero">
       <div class="card">
         <h1>حلويات الفيروز.. طازة كل يوم</h1>
@@ -384,6 +414,9 @@ const FORM = {
   action: "https://script.google.com/macros/s/AKfycbzl_jlJPoDucCuinWw4KeWlTpwpCwBQ4WmlGDq7j2wmwJgT_TfEti7TXg3knapRHE8K_A/exec"
 };
 
+/* ====== عرض اليوم — عدّل السطر ده بس لتغيير العرض ====== */
+const OFFER = { id:"offer1", name:"عرض اليوم: نص كيلو مشكل شرقي + بوكس شيكولاته هدايا", d:"تشكيلة شرقي مشكل + بوكس شيكولاته مشكل — مناسب للزيارات والهدايا", was:500, p:399, img:"https://images.pexels.com/photos/17517617/pexels-photo-17517617.jpeg?auto=compress&cs=tinysrgb&w=600" };
+
 /* ================== المنتجات ================== */
 const CATS = [
   {id:"tort",   name:"تورت",        emoji:"🎂"},
@@ -437,6 +470,9 @@ const PRODUCTS = [
   {id:"b1", cat:"box", name:"بوكس مناسبات", d:"تشكيلة حلويات في بوكس هدية", u:"بوكس", e:"\ud83c\udf81", p:450, img:"https://images.pexels.com/photos/17517617/pexels-photo-17517617.jpeg?auto=compress&cs=tinysrgb&w=600"},
   {id:"b2", cat:"box", name:"صينية مشكلة", d:"صينية حلويات مشكلة للمناسبات", u:"صينية", e:"\ud83c\udf7d\ufe0f", p:550, img:"https://images.pexels.com/photos/8294948/pexels-photo-8294948.jpeg?auto=compress&cs=tinysrgb&w=600"},
 ];
+
+/* عرض اليوم بيدخل نفس السلة كأي صنف */
+PRODUCTS.push({id:OFFER.id, cat:"_offer", name:OFFER.name, d:OFFER.d, u:"عرض", e:"\ud83d\udd25", p:OFFER.p, img:OFFER.img});
 
 /* ================== الحالة ================== */
 let cart = {};
@@ -659,8 +695,31 @@ $("#fBooking").addEventListener("submit", function(ev){
   showDone(o);
 });
 
+/* ================== عرض اليوم ================== */
+function renderOffer(){
+  const box = $("#offerBox"); if(!box || !OFFER || !OFFER.p) return;
+  const save = Math.max(0, (OFFER.was||0) - OFFER.p);
+  box.innerHTML =
+    '<div class="ofhead"><b>\ud83d\udd25 عرض اليوم</b><span>لفترة محدودة</span></div>'+
+    '<div class="ofbody">'+
+      '<img src="'+OFFER.img+'" alt="'+OFFER.name+'" loading="lazy">'+
+      '<div class="ofinfo">'+
+        '<h3>'+OFFER.name+'</h3>'+
+        '<p class="ofd">'+OFFER.d+'</p>'+
+        '<div class="ofp">'+
+          '<span class="now">'+money(OFFER.p)+' <small>ج.م</small></span>'+
+          (OFFER.was? '<span class="was">'+money(OFFER.was)+' ج.م</span>' : '')+
+          (save? '<span class="save">وفّر '+money(save)+' ج.م</span>' : '')+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="ofnote">سعر مقترح — المحل بيأكد السعر النهائي ورسوم التوصيل قبل أي تحويل.</div>'+
+    '<button class="ofbtn" onclick="addOffer()">اطلبه — ضيفه للسلة</button>';
+}
+function addOffer(){ inc(OFFER.id); toast("اتضاف عرض اليوم للسلة ✓"); }
+
 /* ================== init ================== */
-renderTabs(); renderGrid(); renderCart(); updateBadges(); renderSummary();
+renderOffer(); renderTabs(); renderGrid(); renderCart(); updateBadges(); renderSummary();
 $("#ftnote").textContent = "الأسعار والميعاد بيتأكدوا من المحل. " + new Date().getFullYear();
 </script>
 </body>
