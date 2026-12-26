@@ -97,9 +97,13 @@
     display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 10px rgba(16,58,55,.04)
   }
   .thumb{
-    height:78px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:34px;
-    background:linear-gradient(135deg,var(--teal-l),#fdf3e2)
+    height:96px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--teal-l),#fdf3e2);
+    display:flex;align-items:center;justify-content:center;font-size:34px
   }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .price{display:flex;align-items:baseline;justify-content:center;gap:4px;font-size:15px;font-weight:800;color:var(--teal-d)}
+  .price .cur{font-size:11px;font-weight:700;color:var(--muted)}
+  .sug{font-size:9.5px;background:#fff7e6;border:1px solid #f0dcb4;color:var(--warn);border-radius:6px;padding:1px 5px;font-weight:700}
   .prod h3{margin:0;font-size:14px;font-weight:800;line-height:1.35}
   .prod .d{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5;min-height:34px}
   .prod .u{font-size:11px;color:var(--gold);font-weight:800}
@@ -232,7 +236,7 @@
       <div style="font-size:13.5px;line-height:1.9">
         <b>التوصيل:</b> بنوصّل لطنطا والمناطق اللي حواليها. رسوم التوصيل بتتحدد حسب المنطقة، والمحل بيأكدها معاك في المكالمة.<br>
         <b>الدفع:</b> محفظة إلكترونية أو إنستاباي على <b>01206984448</b>، أو كاش عند الاستلام.<br>
-        <b>الأسعار:</b> مش منشورة للمحل، فكل طلب بيتبعت وفيه الأصناف والكميات، والمحل بيرد عليك بالسعر النهائي قبل ما تنفّذ.
+        <b>الأسعار:</b> المعروض <b>أسعار مقترحة</b> على أساس أسعار السوق، لحد ما المحل يبعتها رسمي. المحل بيأكد السعر النهائي ورسوم التوصيل في المكالمة قبل أي تحويل.
       </div>
     </div>
 
@@ -256,9 +260,10 @@
     <div id="cartFoot" hidden>
       <div class="totals">
         <div class="row"><span>عدد الأصناف</span><b id="tItems">0</b></div>
-        <div class="row"><span>الإجمالي</span><b>يتحدد بعد تأكيد المحل</b></div>
+        <div class="row"><span>الإجمالي التقديري</span><b id="tTotal">٠ ج.م</b></div>
+        <div class="row"><span>التوصيل</span><b>حسب المنطقة</b></div>
       </div>
-      <div class="note">الأسعار مش منشورة للمحل، فبنبعت الطلب وبيرد عليك المحل بالسعر النهائي (ومعاه رسوم التوصيل) قبل ما تحوّل أي مبلغ.</div>
+      <div class="note">الأسعار <b>مقترحة</b> ومبنية على أسعار السوق، والمحل بيأكد السعر النهائي ورسوم التوصيل في المكالمة قبل ما تحوّل أي مبلغ.</div>
       <button class="btn teal block" style="margin-top:12px" onclick="go('checkout')">كمّل الطلب</button>
     </div>
   </section>
@@ -385,51 +390,52 @@ const CATS = [
   {id:"gateau", name:"جاتوه",       emoji:"🧁"},
   {id:"sharqi", name:"شرقي",        emoji:"🥮"},
   {id:"gharbi", name:"غربي",        emoji:"🍰"},
+  {id:"choc",   name:"شيكولاته",    emoji:"🍫"},
   {id:"box",    name:"مناسبات وبوكسات", emoji:"🎁"}
 ];
 
 const PRODUCTS = [
-  // تورت
-  {id:"t1", cat:"tort", name:"تورتة شوكولاتة", d:"طبقات كيك شوكولاتة وكريمة", u:"مقاس ٢٦ / ٢٨", e:"🎂"},
-  {id:"t2", cat:"tort", name:"تورتة فواكه", d:"كيك وكريمة وفواكه طازة", u:"مقاس ٢٦ / ٢٨", e:"🍓"},
-  {id:"t3", cat:"tort", name:"تورتة نص فواكه نص شوكولاتة", d:"نصين في تورتة واحدة", u:"مقاس ٢٨", e:"🎂"},
-  {id:"t4", cat:"tort", name:"تورتة مانجا", d:"كيك وكريمة ومانجا", u:"مقاس ٢٦ / ٢٨", e:"🥭"},
-  {id:"t5", cat:"tort", name:"تورتة ريد فيلفيت", d:"كيك أحمر مع كريمة جبن", u:"مقاس ٢٦", e:"❤️"},
-  {id:"t6", cat:"tort", name:"تورتة عيد ميلاد بالكتابة", d:"مع كتابة الاسم وشموع", u:"مقاس ٢٦ / ٢٨", e:"🎉"},
-  // جاتوه
-  {id:"g1", cat:"gateau", name:"جاتوه لوكس", d:"دستة قطع مشكلة", u:"دستة / قطعة", e:"🧁"},
-  {id:"g2", cat:"gateau", name:"جاتوه سوبر", d:"دستة قطع مشكلة أكبر", u:"دستة / قطعة", e:"🧁"},
-  {id:"g3", cat:"gateau", name:"تشيز كيك", d:"تشيز كيك بارد", u:"قطعة / تورتة صغيرة", e:"🍰"},
-  {id:"g4", cat:"gateau", name:"بسبوسة لوتس", d:"بسبوسة بكريمة اللوتس", u:"صينية / قطعة", e:"🍮"},
-  {id:"g5", cat:"gateau", name:"مولتن كيك", d:"كيك شوكولاتة سايحة", u:"قطعة", e:"🍫"},
-  {id:"g6", cat:"gateau", name:"بولة جاتوه", d:"جاتوه في بولة بكريمة", u:"بولة", e:"🥣"},
-  // شرقي
-  {id:"s1", cat:"sharqi", name:"بسبوسة سادة", d:"بسبوسة بالسمن والقطر", u:"كيلو", e:"🍯"},
-  {id:"s2", cat:"sharqi", name:"بسبوسة بالقشطة", d:"بسبوسة محشية قشطة", u:"كيلو", e:"🥛"},
-  {id:"s3", cat:"sharqi", name:"بسبوسة مكسرات", d:"بسبوسة بالبندق واللوز", u:"كيلو", e:"🌰"},
-  {id:"s4", cat:"sharqi", name:"زلابية", d:"زلابية مقرمشة بالقطر", u:"كيلو", e:"🍩"},
-  {id:"s5", cat:"sharqi", name:"بلح الشام", d:"بلح الشام بالقطر", u:"كيلو", e:"🌙"},
-  {id:"s6", cat:"sharqi", name:"كنافة بالمكسرات", d:"كنافة محشية مكسرات", u:"كيلو", e:"🥮"},
-  {id:"s7", cat:"sharqi", name:"كنافة نابلسية", d:"كنافة بالجبنة والقطر", u:"كيلو", e:"🧀"},
-  {id:"s8", cat:"sharqi", name:"جلاش بالمكسرات", d:"جلاش محشي مكسرات", u:"كيلو", e:"🥮"},
-  {id:"s9", cat:"sharqi", name:"بقلاوة", d:"بقلاوة بالفستق", u:"كيلو", e:"🥜"},
-  {id:"s10",cat:"sharqi", name:"حلاوة المولد", d:"حلاوة مولد بالمكسرات", u:"كيلو", e:"🎊"},
-  {id:"s11",cat:"sharqi", name:"مشكل شرقي", d:"تشكيلة شرقي عادي", u:"نص كيلو / كيلو", e:"🍬"},
-  {id:"s12",cat:"sharqi", name:"مشكل شرقي لوكس", d:"تشكيلة شرقي فاخر", u:"نص كيلو / كيلو", e:"🍬"},
-  // غربي
-  {id:"w1", cat:"gharbi", name:"بيتي فور", d:"بيتي فور مشكل", u:"كيلو", e:"🍪"},
-  {id:"w2", cat:"gharbi", name:"إكلير", d:"إكلير شوكولاتة", u:"دستة / كيلو", e:"🍫"},
-  {id:"w3", cat:"gharbi", name:"تارت فواكه", d:"تارت صغير بالفواكه", u:"قطعة / دستة", e:"🍑"},
-  {id:"w4", cat:"gharbi", name:"بروفيترول", d:"كرات شو بالكريمة", u:"دستة / كيلو", e:"🍩"},
-  {id:"w5", cat:"gharbi", name:"موس شوكولاتة", d:"موس بارد بالشوكولاتة", u:"كوب", e:"🍨"},
-  {id:"w6", cat:"gharbi", name:"كيك شوكولاتة", d:"كيك إسفنجي شوكولاتة", u:"قطعة / كيكة", e:"🍫"},
-  {id:"w7", cat:"gharbi", name:"كيك عسل", d:"كيك بالعسل والمكسرات", u:"كيلو", e:"🍯"},
-  {id:"w8", cat:"gharbi", name:"دانش / كرواسون", d:"مخبوزات حلوة", u:"قطعة", e:"🥐"},
-  // بوكسات
-  {id:"b1", cat:"box", name:"بوكس مناسبات", d:"تشكيلة حلويات في بوكس هدية", u:"بوكس", e:"🎁"},
-  {id:"b2", cat:"box", name:"صينية مشكلة", d:"صينية حلويات مشكلة للمناسبات", u:"صينية", e:"🍽️"},
-  {id:"b3", cat:"box", name:"بوكس هدية صغير", d:"بوكس صغير للإهداء", u:"بوكس", e:"💝"},
-  {id:"b4", cat:"box", name:"تورتة + حلويات (باكدج)", d:"تورتة مع تشكيلة شرقي", u:"باكدج", e:"🎂"}
+  {id:"t1", cat:"tort", name:"تورتة شوكولاتة", d:"طبقات كيك شوكولاتة وكريمة", u:"مقاس ٢٦ / ٢٨", e:"\ud83c\udf82", p:560, img:"https://images.pexels.com/photos/15266204/pexels-photo-15266204.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"t2", cat:"tort", name:"تورتة فواكه", d:"كيك وكريمة وفواكه طازة", u:"مقاس ٢٦ / ٢٨", e:"\ud83c\udf53", p:600, img:"https://images.pexels.com/photos/4748359/pexels-photo-4748359.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"t3", cat:"tort", name:"تورتة نص فواكه نص شوكولاتة", d:"نصين في تورتة واحدة", u:"مقاس ٢٨", e:"\ud83c\udf82", p:640, img:"https://images.pexels.com/photos/31140930/pexels-photo-31140930.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"t4", cat:"tort", name:"تورتة مانجا", d:"كيك وكريمة ومانجا", u:"مقاس ٢٦ / ٢٨", e:"\ud83e\udd6d", p:540, img:"https://images.pexels.com/photos/14198484/pexels-photo-14198484.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"t5", cat:"tort", name:"تورتة ريد فيلفيت", d:"كيك أحمر مع كريمة جبن", u:"مقاس ٢٦", e:"\u2764\ufe0f", p:540, img:"https://images.pexels.com/photos/8199268/pexels-photo-8199268.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"t6", cat:"tort", name:"تورتة عيد ميلاد بالكتابة", d:"مع كتابة الاسم وشموع", u:"مقاس ٢٦ / ٢٨", e:"\ud83c\udf89", p:580, img:"https://images.pexels.com/photos/6657790/pexels-photo-6657790.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"g1", cat:"gateau", name:"جاتوه لوكس", d:"دستة قطع مشكلة", u:"دستة", e:"", p:460, img:"https://images.pexels.com/photos/13020799/pexels-photo-13020799.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"g2", cat:"gateau", name:"جاتوه سوبر", d:"دستة قطع مشكلة أكبر", u:"دستة", e:"", p:530, img:"https://images.pexels.com/photos/31623306/pexels-photo-31623306.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"g3", cat:"gateau", name:"تشيز كيك", d:"تشيز كيك بارد", u:"قطعة", e:"", p:45, img:"https://images.pexels.com/photos/33213152/pexels-photo-33213152.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"g4", cat:"gateau", name:"بسبوسة لوتس", d:"بسبوسة بكريمة اللوتس", u:"صينية", e:"", p:90, img:"https://images.pexels.com/photos/29012090/pexels-photo-29012090.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"g5", cat:"gateau", name:"مولتن كيك", d:"كيك شوكولاتة سايحة", u:"قطعة", e:"", p:60, img:"https://images.pexels.com/photos/7826287/pexels-photo-7826287.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"g6", cat:"gateau", name:"بولة جاتوه", d:"جاتوه في بولة بكريمة", u:"بولة", e:"", p:40, img:"https://images.pexels.com/photos/21424384/pexels-photo-21424384.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"s1", cat:"sharqi", name:"بسبوسة سادة", d:"بسبوسة بالسمن والقطر", u:"كيلو", e:"\ud83c\udf6f", p:200, img:"https://images.pexels.com/photos/10865942/pexels-photo-10865942.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"s2", cat:"sharqi", name:"بسبوسة بالقشطة", d:"بسبوسة محشية قشطة", u:"كيلو", e:"\ud83e\udd5b", p:240, img:"https://images.pexels.com/photos/29012092/pexels-photo-29012092.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"s3", cat:"sharqi", name:"بسبوسة مكسرات", d:"بسبوسة بالبندق واللوز", u:"كيلو", e:"\ud83c\udf30", p:280, img:"https://images.pexels.com/photos/37118305/pexels-photo-37118305.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"s4", cat:"sharqi", name:"زلابية", d:"زلابية مقرمشة بالقطر", u:"كيلو", e:"\ud83c\udf69", p:200, img:"https://images.pexels.com/photos/5779895/pexels-photo-5779895.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"s5", cat:"sharqi", name:"بلح الشام", d:"بلح الشام بالقطر", u:"كيلو", e:"\ud83c\udf19", p:210, img:"https://images.pexels.com/photos/10627857/pexels-photo-10627857.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"s6", cat:"sharqi", name:"كنافة بالمكسرات", d:"كنافة محشية مكسرات", u:"كيلو", e:"\ud83e\udd6e", p:450, img:"https://images.pexels.com/photos/36691304/pexels-photo-36691304.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"s7", cat:"sharqi", name:"كنافة نابلسية", d:"كنافة بالجبنة والقطر", u:"كيلو", e:"\ud83e\uddc0", p:380, img:"https://images.pexels.com/photos/19559294/pexels-photo-19559294.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"s8", cat:"sharqi", name:"جلاش بالمكسرات", d:"جلاش محشي مكسرات", u:"كيلو", e:"\ud83e\udd6e", p:320, img:"https://images.pexels.com/photos/35985235/pexels-photo-35985235.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"s9", cat:"sharqi", name:"بقلاوة", d:"بقلاوة بالفستق", u:"كيلو", e:"\ud83e\udd5c", p:420, img:"https://images.pexels.com/photos/37315443/pexels-photo-37315443.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"s10", cat:"sharqi", name:"مشكل شرقي", d:"تشكيلة شرقي عادي", u:"نص كيلو", e:"", p:150, img:"https://images.pexels.com/photos/25388877/pexels-photo-25388877.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"s11", cat:"sharqi", name:"مشكل شرقي لوكس", d:"تشكيلة شرقي فاخر", u:"نص كيلو", e:"", p:175, img:"https://images.pexels.com/photos/37347576/pexels-photo-37347576.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"s12", cat:"sharqi", name:"كنافة بالمانجا", d:"كنافة بكريمة المانجا", u:"كيلو", e:"\ud83e\udd6d", p:430, img:"https://images.pexels.com/photos/6262159/pexels-photo-6262159.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"w1", cat:"gharbi", name:"بيتي فور", d:"بيتي فور مشكل", u:"كيلو", e:"\ud83c\udf6a", p:320, img:"https://images.pexels.com/photos/14288447/pexels-photo-14288447.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"w2", cat:"gharbi", name:"إكلير", d:"إكلير شوكولاتة", u:"دستة", e:"", p:180, img:"https://images.pexels.com/photos/16402095/pexels-photo-16402095.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"w3", cat:"gharbi", name:"تارت فواكه", d:"تارت صغير بالفواكه", u:"دستة", e:"", p:220, img:"https://images.pexels.com/photos/33012138/pexels-photo-33012138.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"w4", cat:"gharbi", name:"بروفيترول", d:"كرات شو بالكريمة", u:"دستة", e:"", p:200, img:"https://images.pexels.com/photos/36555127/pexels-photo-36555127.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"w5", cat:"gharbi", name:"موس شوكولاتة", d:"موس بارد بالشوكولاتة", u:"كوب", e:"", p:45, img:"https://images.pexels.com/photos/34644328/pexels-photo-34644328.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"w6", cat:"gharbi", name:"كيك شوكولاتة", d:"كيك إسفنجي شوكولاتة", u:"كيكة", e:"", p:220, img:"https://images.pexels.com/photos/2908262/pexels-photo-2908262.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"w7", cat:"gharbi", name:"كيك عسل", d:"كيك بالعسل والمكسرات", u:"كيلو", e:"\ud83c\udf6f", p:260, img:"https://images.pexels.com/photos/15913166/pexels-photo-15913166.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"w8", cat:"gharbi", name:"كرواسون", d:"مخبوزات حلوة", u:"قطعة", e:"", p:25, img:"https://images.pexels.com/photos/39418341/pexels-photo-39418341.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"c1", cat:"choc", name:"شيكولاته بلجيكي", d:"شيكولاتة بلجيكي بالحشو", u:"نص كيلو", e:"", p:300, img:"https://images.pexels.com/photos/19121798/pexels-photo-19121798.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"c2", cat:"choc", name:"بوكس شيكولاته هدايا", d:"بوكس هدية مشكل", u:"بوكس", e:"", p:350, img:"https://images.pexels.com/photos/35902463/pexels-photo-35902463.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"c3", cat:"choc", name:"ترافل مشكل", d:"ترافل شوكولاتة مشكل", u:"كيلو", e:"", p:400, img:"https://images.pexels.com/photos/13278153/pexels-photo-13278153.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"c4", cat:"choc", name:"برالين فاخر", d:"برالين محشي مكسرات", u:"بوكس", e:"", p:320, img:"https://images.pexels.com/photos/14275689/pexels-photo-14275689.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"c5", cat:"choc", name:"شيكولاته بالبندق", d:"قطع شيكولاتة بالبندق", u:"نص كيلو", e:"", p:320, img:"https://images.pexels.com/photos/14275712/pexels-photo-14275712.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"c6", cat:"choc", name:"شيكولاته مكسرات مشكل", d:"شيكولاتة بحشو مكسرات", u:"نص كيلو", e:"", p:300, img:"https://images.pexels.com/photos/14275715/pexels-photo-14275715.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"c7", cat:"choc", name:"شيكولاته ملبس شرقي", d:"شيكولاتة مع حلويات شرقية", u:"بوكس", e:"", p:380, img:"https://images.pexels.com/photos/32692730/pexels-photo-32692730.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"b1", cat:"box", name:"بوكس مناسبات", d:"تشكيلة حلويات في بوكس هدية", u:"بوكس", e:"\ud83c\udf81", p:450, img:"https://images.pexels.com/photos/17517617/pexels-photo-17517617.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"b2", cat:"box", name:"صينية مشكلة", d:"صينية حلويات مشكلة للمناسبات", u:"صينية", e:"\ud83c\udf7d\ufe0f", p:550, img:"https://images.pexels.com/photos/8294948/pexels-photo-8294948.jpeg?auto=compress&cs=tinysrgb&w=600"},
 ];
 
 /* ================== الحالة ================== */
@@ -473,12 +479,12 @@ function renderGrid(){
   $("#grid").innerHTML = list.map(p=>{
     const q = cart[p.id]||0;
     return `<div class="prod">
-      <div class="thumb">${p.e}</div>
+      <div class="thumb"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='${p.e}'"></div>
       <h3>${p.name}</h3>
       <p class="d">${p.d}</p>
       <div class="u">${p.u}</div>
       <div class="pricerow">
-        <span class="pricetag">السعر عند الطلب</span>
+        <div class="price"><b>${money(p.p)}</b><span class="cur">ج.م</span><span class="sug">سعر مقترح</span></div>
         ${q>0
           ? `<div class="step"><button onclick="dec('${p.id}')">−</button><span>${money(q)}</span><button onclick="inc('${p.id}')">+</button></div>`
           : `<button class="addone" onclick="inc('${p.id}')">أضف +</button>`}
@@ -505,6 +511,7 @@ function cartLines(){
     return p ? {p, q:cart[id]} : null;
   }).filter(Boolean);
 }
+function cartTotal(){ return cartLines().reduce((a,l)=>a + l.p.p*l.q, 0); }
 function renderCart(){
   const lines = cartLines();
   const box = $("#cartList");
@@ -515,17 +522,19 @@ function renderCart(){
   }
   box.innerHTML = lines.map(({p,q})=>`
     <div class="line-item">
-      <div class="nm">${p.name}<small>${p.u}</small></div>
+      <div class="nm">${p.name}<small>${p.u} · ${money(p.p)} ج.م للواحد</small></div>
       <div class="step"><button onclick="dec('${p.id}')">−</button><span>${money(q)}</span><button onclick="inc('${p.id}')">+</button></div>
       <button class="del" onclick="del('${p.id}')">حذف</button>
     </div>`).join("");
   $("#tItems").textContent = money(cartCount());
+  const tt = $("#tTotal"); if(tt) tt.textContent = money(cartTotal()) + " ج.م";
   $("#cartFoot").hidden = false;
 }
 function renderSummary(){
   const lines = cartLines();
   $("#coSummary").innerHTML = lines.length
-    ? "<b>طلبك:</b><br>" + lines.map(({p,q})=>`• ${p.name} — ${money(q)} × ${p.u}`).join("<br>")
+    ? "<b>طلبك:</b><br>" + lines.map(({p,q})=>`• ${p.name} — ${money(q)} × ${p.u} = ${money(p.p*q)} ج.م`).join("<br>")
+      + `<br><br><b>الإجمالي التقديري: ${money(cartTotal())} ج.م</b> + التوصيل<br><span style="color:#8a5a12">أسعار مقترحة — المحل بيأكدها قبل التحويل.</span>`
     : "السلة فاضية.";
 }
 
@@ -612,7 +621,8 @@ $("#fCheckout").addEventListener("submit", function(ev){
 
   const ref = makeRef();
   const address = [area, v("street"), v("bldg")].filter(Boolean).join(" - ");
-  const items = lines.map(({p,q})=>`${p.name} — ${q} ${p.u}`).join("\n");
+  const items = lines.map(({p,q})=>`${p.name} — ${q} ${p.u} = ${p.p*q} ج.م`).join("\n")
+    + `\nالإجمالي التقديري: ${cartTotal()} ج.م (أسعار مقترحة لحد تأكيد المحل)`;
   const whenTxt = when ? when.replace("T"," الساعة ") : "";
   const o = {
     type:"طلب توصيل", ref, name, phone, address,
