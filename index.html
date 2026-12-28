@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>حلوانى الفيروز — حلويات شرقية وغربية | طنطا</title>
-<meta name="description" content="حلوانى الفيروز — حلويات شرقية وغربية، تورت وجاتوه، طلب أونلاين وتوصيل، وحجز مناسبات. طنطا – ميدان ستوته.">
+<title>الفيروز للحلويات — حلويات شرقية وغربية | طنطا</title>
+<meta name="description" content="الفيروز للحلويات — حلويات شرقية وغربية، تورت وجاتوه، طلب أونلاين وتوصيل داخل طنطا، وحجز مناسبات. طنطا – ميدان ستوته.">
 <meta name="theme-color" content="#0f8f83">
-<meta property="og:title" content="حلوانى الفيروز — طنطا">
+<meta property="og:title" content="الفيروز للحلويات — طنطا">
 <meta property="og:description" content="حلويات شرقية وغربية، تورت وجاتوه. اطلب أونلاين أو احجز مناسبتك.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f8f83'/%3E%3Cpath d='M32 12c9 6 14 13 14 21a14 14 0 1 1-28 0c0-8 5-15 14-21z' fill='%23f6e7c1'/%3E%3C/svg%3E">
 <style>
   :root{
     --teal:#0f8f83; --teal-d:#0b6f66; --teal-l:#e6f5f3;
@@ -96,19 +95,8 @@
     background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;
     display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 10px rgba(16,58,55,.04)
   }
-  .thumb{
-    height:96px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--teal-l),#fdf3e2);
-    display:flex;align-items:center;justify-content:center;font-size:34px
-  }
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .price{display:flex;align-items:baseline;justify-content:center;gap:4px;font-size:15px;font-weight:800;color:var(--teal-d)}
-  .price .cur{font-size:11px;font-weight:700;color:var(--muted)}
-  .sug{font-size:9.5px;background:#fff7e6;border:1px solid #f0dcb4;color:var(--warn);border-radius:6px;padding:1px 5px;font-weight:700}
   .prod h3{margin:0;font-size:14px;font-weight:800;line-height:1.35}
-  .prod .d{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5;min-height:34px}
-  .prod .u{font-size:11px;color:var(--gold);font-weight:800}
   .pricerow{display:flex;flex-direction:column;gap:6px;margin-top:auto;align-items:stretch}
-  .pricetag{font-size:10.5px;background:#fff7e6;border:1px solid #f0dcb4;color:var(--warn);border-radius:8px;padding:4px 7px;font-weight:700;text-align:center}
   .step{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;overflow:hidden}
   .step button{width:34px;height:32px;border:0;background:#f3f7f6;color:var(--teal-d);font-size:17px;font-weight:800;cursor:pointer;line-height:1}
   .step span{min-width:24px;text-align:center;font-size:13px;font-weight:800}
@@ -182,34 +170,14 @@
     padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transition:.25s;z-index:90;pointer-events:none
   }
   .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-  /* ---------- عرض اليوم ---------- */
-  .offer{
-    margin:12px 0 6px;border-radius:18px;position:relative;overflow:hidden;
-    background:linear-gradient(135deg,#7d1b3a 0%,#a8262f 58%,#c9762b 100%);
-    color:#fff;box-shadow:0 10px 26px rgba(125,27,58,.26);
-    border:1px solid rgba(246,231,193,.45)
+  .icon-tile{
+    height:88px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:36px;
+    background:linear-gradient(135deg,var(--teal-l),#fdf3e2)
   }
-  .offer:before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(circle at 90% -20%,rgba(246,231,193,.38),transparent 58%)}
-  .offer .ofhead{display:flex;align-items:center;gap:8px;padding:10px 13px 0;position:relative;z-index:1}
-  .offer .ofhead b{font-size:12.5px;background:rgba(0,0,0,.24);border:1px solid rgba(246,231,193,.55);
-    color:#ffe9b8;padding:3px 10px;border-radius:20px}
-  .offer .ofhead span{font-size:10.5px;color:#ffdccd}
-  .offer .ofbody{display:flex;gap:11px;padding:9px 13px 0;position:relative;z-index:1}
-  .offer img{width:94px;height:94px;flex:0 0 auto;border-radius:14px;object-fit:cover;
-    border:2px solid rgba(255,255,255,.5);background:#7d1b3a}
-  .offer .ofinfo{min-width:0;flex:1}
-  .offer h3{margin:0 0 3px;font-size:15px;line-height:1.35;color:#fff;font-weight:900}
-  .offer .ofd{margin:0;font-size:11.5px;line-height:1.5;color:#ffe3d6}
-  .offer .ofp{display:flex;align-items:baseline;gap:7px;margin-top:7px;flex-wrap:wrap}
-  .offer .now{font-size:22px;font-weight:900;color:#ffe9b8;line-height:1.1}
-  .offer .now small{font-size:11px;font-weight:700;color:#fff;opacity:.92}
-  .offer .was{font-size:12px;text-decoration:line-through;color:#ffcfc0}
-  .offer .save,.offer .lbl{font-size:10.5px;background:#ffe9b8;color:#7d1b3a;font-weight:900;padding:2px 8px;border-radius:20px}
-  .offer .ofnote{margin:8px 13px 0;font-size:10.5px;line-height:1.5;color:#ffe0d2;position:relative;z-index:1}
-  .offer .ofbtn{display:block;width:calc(100% - 26px);margin:10px 13px 12px;padding:12px;border:0;border-radius:12px;
-    background:#fff;color:#8e1d3f;font-size:14px;font-weight:900;cursor:pointer;position:relative;z-index:1}
-  .offer .ofbtn:active{transform:scale(.99)}
+  .askprice{
+    text-align:center;font-size:12.5px;font-weight:800;color:var(--teal-d);
+    background:#f2faf8;border:1px dashed #cfe3df;border-radius:9px;padding:6px 8px
+  }
   @media(min-width:560px){ .grid{grid-template-columns:1fr 1fr 1fr} }
 </style>
 </head>
@@ -218,14 +186,8 @@
 <header class="top">
   <div class="toprow">
     <div class="logo">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="15" fill="#ffffff" opacity=".14"/>
-        <path d="M32 11c9.4 6.2 14.6 13.4 14.6 21.4A14.6 14.6 0 0 1 17.4 32.4C17.4 24.4 22.6 17.2 32 11z" fill="#f6e7c1"/>
-        <path d="M32 22c3.6 2.6 5.6 5.4 5.6 8.6a5.6 5.6 0 1 1-11.2 0c0-3.2 2-6 5.6-8.6z" fill="#0f8f83"/>
-        <circle cx="32" cy="50" r="3.1" fill="#f6e7c1"/>
-      </svg>
       <div>
-        <b>حلوانى الفيروز</b>
+        <b>الفيروز للحلويات</b>
         <span>شرقية وغربية · ميدان ستوته</span>
       </div>
     </div>
@@ -239,14 +201,12 @@
 
   <!-- ================= HOME ================= -->
   <section class="view on" id="v-home">
-    <div class="offer" id="offerBox"></div>
-
     <div class="hero">
       <div class="card">
         <h1>حلويات الفيروز.. طازة كل يوم</h1>
-        <p>شرقي وغربي، تورت وجاتوه. اطلب أونلاين والتوصيل يوصلك، أو احجز حلويات مناسبتك قبلها.</p>
+        <p>شرقي وغربي، تورت وجاتوه. اطلب أونلاين والتوصيل داخل طنطا، أو احجز حلويات مناسبتك قبلها.</p>
         <div class="btns">
-          <button class="btn primary" onclick="scrollTo(0,420)">اطلب دلوقتي</button>
+          <button class="btn primary" onclick="document.getElementById('tabs').scrollIntoView({block:'start'})">اطلب دلوقتي</button>
           <button class="btn ghost" onclick="go('booking')">احجز مناسبة</button>
         </div>
       </div>
@@ -254,7 +214,7 @@
 
     <div class="strip">
       <div class="pill">📍 <b>طنطا – ميدان ستوته</b></div>
-      <div class="pill">🛵 <b>توصيل</b> لطنطا والمناطق المجاورة</div>
+      <div class="pill">🛵 <b>التوصيل داخل طنطا</b></div>
       <div class="pill">📞 <b>01206984448</b></div>
     </div>
 
@@ -264,20 +224,19 @@
     <h2 class="sec">التوصيل والدفع</h2>
     <div class="card">
       <div style="font-size:13.5px;line-height:1.9">
-        <b>التوصيل:</b> بنوصّل لطنطا والمناطق اللي حواليها. رسوم التوصيل بتتحدد حسب المنطقة، والمحل بيأكدها معاك في المكالمة.<br>
-        <b>الدفع:</b> محفظة إلكترونية أو إنستاباي على <b>01206984448</b>، أو كاش عند الاستلام.<br>
-        <b>الأسعار:</b> المعروض <b>أسعار مقترحة</b> على أساس أسعار السوق، لحد ما المحل يبعتها رسمي. المحل بيأكد السعر النهائي ورسوم التوصيل في المكالمة قبل أي تحويل.
+        <b>التوصيل:</b> التوصيل داخل طنطا.<br>
+        <b>الدفع:</b> محفظة إلكترونية (فودافون كاش) أو إنستاباي على <b>01206984448</b>، أو كاش عند الاستلام.<br>
+        <b>الأسعار:</b> كل صنف مكتوب جنبه <b>السعر عند الطلب</b> — المحل بيكلمك ويأكد السعر النهائي قبل أي تحويل.
       </div>
     </div>
 
     <h2 class="sec">العنوان</h2>
     <div class="card" style="font-size:13.5px;line-height:1.9">
-      حلوانى الفيروز — ميدان ستوته، طنطا، الغربية.<br>
-      <a class="btn line" style="margin-top:8px" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%85%D9%8A%D8%AF%D8%A7%D9%86+%D8%B3%D8%AA%D9%88%D8%AA%D9%87&amp;query_place_id=ChIJv3p0LVzJ9xQR0W9t8Z8J4u0" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+      الفيروز للحلويات — ميدان ستوته، طنطا، الغربية.
     </div>
 
     <footer class="ft">
-      حلوانى الفيروز · ميدان ستوته، طنطا · <a href="tel:01206984448">01206984448</a><br>
+      الفيروز للحلويات · ميدان ستوته، طنطا · <a href="tel:01206984448">01206984448</a><br>
       <span id="ftnote"></span>
     </footer>
   </section>
@@ -290,10 +249,10 @@
     <div id="cartFoot" hidden>
       <div class="totals">
         <div class="row"><span>عدد الأصناف</span><b id="tItems">0</b></div>
-        <div class="row"><span>الإجمالي التقديري</span><b id="tTotal">٠ ج.م</b></div>
-        <div class="row"><span>التوصيل</span><b>حسب المنطقة</b></div>
+        <div class="row"><span>السعر</span><b>عند الطلب</b></div>
+        <div class="row"><span>التوصيل</span><b>داخل طنطا</b></div>
       </div>
-      <div class="note">الأسعار <b>مقترحة</b> ومبنية على أسعار السوق، والمحل بيأكد السعر النهائي ورسوم التوصيل في المكالمة قبل ما تحوّل أي مبلغ.</div>
+      <div class="note">مفيش أسعار معروضة على الموقع. المحل بيكلمك ويأكد السعر النهائي قبل أي تحويل.</div>
       <button class="btn teal block" style="margin-top:12px" onclick="go('checkout')">كمّل الطلب</button>
     </div>
   </section>
@@ -306,7 +265,7 @@
       <div class="field" id="w-name"><label>الاسم *</label><input name="name" autocomplete="name" placeholder="اسمك"><div class="err">اكتب اسمك</div></div>
       <div class="field" id="w-phone"><label>رقم الموبايل *</label><input name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><div class="err">اكتب رقم موبايل صح (11 رقم)</div></div>
       <div class="two">
-        <div class="field" id="w-area"><label>المنطقة *</label><input name="area" placeholder="مثال: سبرباي"><div class="err">اكتب المنطقة</div></div>
+        <div class="field" id="w-area"><label>المنطقة (داخل طنطا) *</label><input name="area" placeholder="مثال: سبرباي"><div class="err">اكتب المنطقة</div></div>
         <div class="field"><label>الشارع / علامة مميزة</label><input name="street" placeholder="الشارع أو علامة قريبة"></div>
       </div>
       <div class="two">
@@ -404,20 +363,14 @@
 <script>
 /* ================== إعدادات ================== */
 const SHOP = {
-  name: "حلوانى الفيروز",
+  name: "الفيروز للحلويات",
   phone: "01206984448",
-  wa: "201206984448",
-  maps: "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%8A%D8%AF%D8%A7%D9%86+%D8%B3%D8%AA%D9%88%D8%AA%D9%87&query_place_id=ChIJv3p0LVzJ9xQR0W9t8Z8J4u0"
+  wa: "201206984448"
 };
 /* الطلبات بتتسجل في شيت جوجل عن طريق تطبيق Apps Script */
 const FORM = {
   action: "https://script.google.com/macros/s/AKfycbzl_jlJPoDucCuinWw4KeWlTpwpCwBQ4WmlGDq7j2wmwJgT_TfEti7TXg3knapRHE8K_A/exec"
 };
-
-/* ====== عرض اليوم — عدّل السطر ده بس لتغيير العرض ======
-   السعر هنا «مقترح» ومفيش سعر قديم مشطوب. لو المحل بعت عرض حقيقي بسعر قبل/بعد،
-   ضيف was:<السعر القديم> هنا وهيظهر مشطوب مع شيب «وفّر» أوتوماتيك. ====== */
-const OFFER = { id:"offer1", name:"عرض اليوم: نص كيلو مشكل شرقي + بوكس شيكولاته هدايا", d:"تشكيلة شرقي مشكل + بوكس شيكولاته مشكل — مناسب للزيارات والهدايا", p:399, img:"https://images.pexels.com/photos/17517617/pexels-photo-17517617.jpeg?auto=compress&cs=tinysrgb&w=600" };
 
 /* ================== المنتجات ================== */
 const CATS = [
@@ -430,51 +383,48 @@ const CATS = [
 ];
 
 const PRODUCTS = [
-  {id:"t1", cat:"tort", name:"تورتة شوكولاتة", d:"طبقات كيك شوكولاتة وكريمة", u:"مقاس ٢٦ / ٢٨", e:"\ud83c\udf82", p:560, img:"https://images.pexels.com/photos/15266204/pexels-photo-15266204.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"t2", cat:"tort", name:"تورتة فواكه", d:"كيك وكريمة وفواكه طازة", u:"مقاس ٢٦ / ٢٨", e:"\ud83c\udf53", p:600, img:"https://images.pexels.com/photos/4748359/pexels-photo-4748359.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"t3", cat:"tort", name:"تورتة نص فواكه نص شوكولاتة", d:"نصين في تورتة واحدة", u:"مقاس ٢٨", e:"\ud83c\udf82", p:640, img:"https://images.pexels.com/photos/31140930/pexels-photo-31140930.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"t4", cat:"tort", name:"تورتة مانجا", d:"كيك وكريمة ومانجا", u:"مقاس ٢٦ / ٢٨", e:"\ud83e\udd6d", p:540, img:"https://images.pexels.com/photos/14198484/pexels-photo-14198484.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"t5", cat:"tort", name:"تورتة ريد فيلفيت", d:"كيك أحمر مع كريمة جبن", u:"مقاس ٢٦", e:"\u2764\ufe0f", p:540, img:"https://images.pexels.com/photos/8199268/pexels-photo-8199268.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"t6", cat:"tort", name:"تورتة عيد ميلاد بالكتابة", d:"مع كتابة الاسم وشموع", u:"مقاس ٢٦ / ٢٨", e:"\ud83c\udf89", p:580, img:"https://images.pexels.com/photos/6657790/pexels-photo-6657790.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"g1", cat:"gateau", name:"جاتوه لوكس", d:"دستة قطع مشكلة", u:"دستة", e:"", p:460, img:"https://images.pexels.com/photos/13020799/pexels-photo-13020799.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"g2", cat:"gateau", name:"جاتوه سوبر", d:"دستة قطع مشكلة أكبر", u:"دستة", e:"", p:530, img:"https://images.pexels.com/photos/31623306/pexels-photo-31623306.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"g3", cat:"gateau", name:"تشيز كيك", d:"تشيز كيك بارد", u:"قطعة", e:"", p:45, img:"https://images.pexels.com/photos/33213152/pexels-photo-33213152.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"g4", cat:"gateau", name:"بسبوسة لوتس", d:"بسبوسة بكريمة اللوتس", u:"صينية", e:"", p:90, img:"https://images.pexels.com/photos/29012090/pexels-photo-29012090.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"g5", cat:"gateau", name:"مولتن كيك", d:"كيك شوكولاتة سايحة", u:"قطعة", e:"", p:60, img:"https://images.pexels.com/photos/7826287/pexels-photo-7826287.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"g6", cat:"gateau", name:"بولة جاتوه", d:"جاتوه في بولة بكريمة", u:"بولة", e:"", p:40, img:"https://images.pexels.com/photos/21424384/pexels-photo-21424384.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"s1", cat:"sharqi", name:"بسبوسة سادة", d:"بسبوسة بالسمن والقطر", u:"كيلو", e:"\ud83c\udf6f", p:200, img:"https://images.pexels.com/photos/10865942/pexels-photo-10865942.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"s2", cat:"sharqi", name:"بسبوسة بالقشطة", d:"بسبوسة محشية قشطة", u:"كيلو", e:"\ud83e\udd5b", p:240, img:"https://images.pexels.com/photos/29012092/pexels-photo-29012092.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"s3", cat:"sharqi", name:"بسبوسة مكسرات", d:"بسبوسة بالبندق واللوز", u:"كيلو", e:"\ud83c\udf30", p:280, img:"https://images.pexels.com/photos/37118305/pexels-photo-37118305.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"s4", cat:"sharqi", name:"زلابية", d:"زلابية مقرمشة بالقطر", u:"كيلو", e:"\ud83c\udf69", p:200, img:"https://images.pexels.com/photos/5779895/pexels-photo-5779895.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"s5", cat:"sharqi", name:"بلح الشام", d:"بلح الشام بالقطر", u:"كيلو", e:"\ud83c\udf19", p:210, img:"https://images.pexels.com/photos/10627857/pexels-photo-10627857.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"s6", cat:"sharqi", name:"كنافة بالمكسرات", d:"كنافة محشية مكسرات", u:"كيلو", e:"\ud83e\udd6e", p:450, img:"https://images.pexels.com/photos/36691304/pexels-photo-36691304.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"s7", cat:"sharqi", name:"كنافة نابلسية", d:"كنافة بالجبنة والقطر", u:"كيلو", e:"\ud83e\uddc0", p:380, img:"https://images.pexels.com/photos/19559294/pexels-photo-19559294.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"s8", cat:"sharqi", name:"جلاش بالمكسرات", d:"جلاش محشي مكسرات", u:"كيلو", e:"\ud83e\udd6e", p:320, img:"https://images.pexels.com/photos/35985235/pexels-photo-35985235.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"s9", cat:"sharqi", name:"بقلاوة", d:"بقلاوة بالفستق", u:"كيلو", e:"\ud83e\udd5c", p:420, img:"https://images.pexels.com/photos/37315443/pexels-photo-37315443.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"s10", cat:"sharqi", name:"مشكل شرقي", d:"تشكيلة شرقي عادي", u:"نص كيلو", e:"", p:150, img:"https://images.pexels.com/photos/25388877/pexels-photo-25388877.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"s11", cat:"sharqi", name:"مشكل شرقي لوكس", d:"تشكيلة شرقي فاخر", u:"نص كيلو", e:"", p:175, img:"https://images.pexels.com/photos/37347576/pexels-photo-37347576.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"s12", cat:"sharqi", name:"كنافة بالمانجا", d:"كنافة بكريمة المانجا", u:"كيلو", e:"\ud83e\udd6d", p:430, img:"https://images.pexels.com/photos/6262159/pexels-photo-6262159.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"w1", cat:"gharbi", name:"بيتي فور", d:"بيتي فور مشكل", u:"كيلو", e:"\ud83c\udf6a", p:320, img:"https://images.pexels.com/photos/14288447/pexels-photo-14288447.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"w2", cat:"gharbi", name:"إكلير", d:"إكلير شوكولاتة", u:"دستة", e:"", p:180, img:"https://images.pexels.com/photos/16402095/pexels-photo-16402095.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"w3", cat:"gharbi", name:"تارت فواكه", d:"تارت صغير بالفواكه", u:"دستة", e:"", p:220, img:"https://images.pexels.com/photos/33012138/pexels-photo-33012138.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"w4", cat:"gharbi", name:"بروفيترول", d:"كرات شو بالكريمة", u:"دستة", e:"", p:200, img:"https://images.pexels.com/photos/36555127/pexels-photo-36555127.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"w5", cat:"gharbi", name:"موس شوكولاتة", d:"موس بارد بالشوكولاتة", u:"كوب", e:"", p:45, img:"https://images.pexels.com/photos/34644328/pexels-photo-34644328.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"w6", cat:"gharbi", name:"كيك شوكولاتة", d:"كيك إسفنجي شوكولاتة", u:"كيكة", e:"", p:220, img:"https://images.pexels.com/photos/2908262/pexels-photo-2908262.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"w7", cat:"gharbi", name:"كيك عسل", d:"كيك بالعسل والمكسرات", u:"كيلو", e:"\ud83c\udf6f", p:260, img:"https://images.pexels.com/photos/15913166/pexels-photo-15913166.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"w8", cat:"gharbi", name:"كرواسون", d:"مخبوزات حلوة", u:"قطعة", e:"", p:25, img:"https://images.pexels.com/photos/39418341/pexels-photo-39418341.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"c1", cat:"choc", name:"شيكولاته بلجيكي", d:"شيكولاتة بلجيكي بالحشو", u:"نص كيلو", e:"", p:300, img:"https://images.pexels.com/photos/19121798/pexels-photo-19121798.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"c2", cat:"choc", name:"بوكس شيكولاته هدايا", d:"بوكس هدية مشكل", u:"بوكس", e:"", p:350, img:"https://images.pexels.com/photos/35902463/pexels-photo-35902463.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"c3", cat:"choc", name:"ترافل مشكل", d:"ترافل شوكولاتة مشكل", u:"كيلو", e:"", p:400, img:"https://images.pexels.com/photos/13278153/pexels-photo-13278153.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"c4", cat:"choc", name:"برالين فاخر", d:"برالين محشي مكسرات", u:"بوكس", e:"", p:320, img:"https://images.pexels.com/photos/14275689/pexels-photo-14275689.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"c5", cat:"choc", name:"شيكولاته بالبندق", d:"قطع شيكولاتة بالبندق", u:"نص كيلو", e:"", p:320, img:"https://images.pexels.com/photos/14275712/pexels-photo-14275712.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"c6", cat:"choc", name:"شيكولاته مكسرات مشكل", d:"شيكولاتة بحشو مكسرات", u:"نص كيلو", e:"", p:300, img:"https://images.pexels.com/photos/14275715/pexels-photo-14275715.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"c7", cat:"choc", name:"شيكولاته ملبس شرقي", d:"شيكولاتة مع حلويات شرقية", u:"بوكس", e:"", p:380, img:"https://images.pexels.com/photos/32692730/pexels-photo-32692730.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"b1", cat:"box", name:"بوكس مناسبات", d:"تشكيلة حلويات في بوكس هدية", u:"بوكس", e:"\ud83c\udf81", p:450, img:"https://images.pexels.com/photos/17517617/pexels-photo-17517617.jpeg?auto=compress&cs=tinysrgb&w=600"},
-  {id:"b2", cat:"box", name:"صينية مشكلة", d:"صينية حلويات مشكلة للمناسبات", u:"صينية", e:"\ud83c\udf7d\ufe0f", p:550, img:"https://images.pexels.com/photos/8294948/pexels-photo-8294948.jpeg?auto=compress&cs=tinysrgb&w=600"},
+  {id:"t1", cat:"tort", name:"تورتة شوكولاتة", e:"\ud83c\udf82"},
+  {id:"t2", cat:"tort", name:"تورتة فواكه", e:"\ud83c\udf53"},
+  {id:"t3", cat:"tort", name:"تورتة نص فواكه نص شوكولاتة", e:"\ud83c\udf82"},
+  {id:"t4", cat:"tort", name:"تورتة مانجا", e:"\ud83e\udd6d"},
+  {id:"t5", cat:"tort", name:"تورتة ريد فيلفيت", e:"\u2764\ufe0f"},
+  {id:"t6", cat:"tort", name:"تورتة عيد ميلاد بالكتابة", e:"\ud83c\udf89"},
+  {id:"g1", cat:"gateau", name:"جاتوه لوكس", e:""},
+  {id:"g2", cat:"gateau", name:"جاتوه سوبر", e:""},
+  {id:"g3", cat:"gateau", name:"تشيز كيك", e:""},
+  {id:"g4", cat:"gateau", name:"بسبوسة لوتس", e:""},
+  {id:"g5", cat:"gateau", name:"مولتن كيك", e:""},
+  {id:"g6", cat:"gateau", name:"بولة جاتوه", e:""},
+  {id:"s1", cat:"sharqi", name:"بسبوسة سادة", e:"\ud83c\udf6f"},
+  {id:"s2", cat:"sharqi", name:"بسبوسة بالقشطة", e:"\ud83e\udd5b"},
+  {id:"s3", cat:"sharqi", name:"بسبوسة مكسرات", e:"\ud83c\udf30"},
+  {id:"s4", cat:"sharqi", name:"زلابية", e:"\ud83c\udf69"},
+  {id:"s5", cat:"sharqi", name:"بلح الشام", e:"\ud83c\udf19"},
+  {id:"s6", cat:"sharqi", name:"كنافة بالمكسرات", e:"\ud83e\udd6e"},
+  {id:"s7", cat:"sharqi", name:"كنافة نابلسية", e:"\ud83e\uddc0"},
+  {id:"s8", cat:"sharqi", name:"جلاش بالمكسرات", e:"\ud83e\udd6e"},
+  {id:"s9", cat:"sharqi", name:"بقلاوة", e:"\ud83e\udd5c"},
+  {id:"s10", cat:"sharqi", name:"مشكل شرقي", e:""},
+  {id:"s11", cat:"sharqi", name:"مشكل شرقي لوكس", e:""},
+  {id:"s12", cat:"sharqi", name:"كنافة بالمانجا", e:"\ud83e\udd6d"},
+  {id:"w1", cat:"gharbi", name:"بيتي فور", e:"\ud83c\udf6a"},
+  {id:"w2", cat:"gharbi", name:"إكلير", e:""},
+  {id:"w3", cat:"gharbi", name:"تارت فواكه", e:""},
+  {id:"w4", cat:"gharbi", name:"بروفيترول", e:""},
+  {id:"w5", cat:"gharbi", name:"موس شوكولاتة", e:""},
+  {id:"w6", cat:"gharbi", name:"كيك شوكولاتة", e:""},
+  {id:"w7", cat:"gharbi", name:"كيك عسل", e:"\ud83c\udf6f"},
+  {id:"w8", cat:"gharbi", name:"كرواسون", e:""},
+  {id:"c1", cat:"choc", name:"شيكولاته بلجيكي", e:""},
+  {id:"c2", cat:"choc", name:"بوكس شيكولاته هدايا", e:""},
+  {id:"c3", cat:"choc", name:"ترافل مشكل", e:""},
+  {id:"c4", cat:"choc", name:"برالين فاخر", e:""},
+  {id:"c5", cat:"choc", name:"شيكولاته بالبندق", e:""},
+  {id:"c6", cat:"choc", name:"شيكولاته مكسرات مشكل", e:""},
+  {id:"c7", cat:"choc", name:"شيكولاته ملبس شرقي", e:""},
+  {id:"b1", cat:"box", name:"بوكس مناسبات", e:"\ud83c\udf81"},
+  {id:"b2", cat:"box", name:"صينية مشكلة", e:"\ud83c\udf7d\ufe0f"},
 ];
-
-/* عرض اليوم بيدخل نفس السلة كأي صنف */
-PRODUCTS.push({id:OFFER.id, cat:"_offer", name:OFFER.name, d:OFFER.d, u:"عرض", e:"\ud83d\udd25", p:OFFER.p, img:OFFER.img});
 
 /* ================== الحالة ================== */
 let cart = {};
@@ -514,15 +464,14 @@ function renderTabs(){
 function setCat(id){ activeCat = id; renderTabs(); renderGrid(); }
 function renderGrid(){
   const list = PRODUCTS.filter(p=>p.cat===activeCat);
+  const catIcon = id => ((CATS.find(c=>c.id===id)||{}).emoji || "🍬");
   $("#grid").innerHTML = list.map(p=>{
     const q = cart[p.id]||0;
     return `<div class="prod">
-      <div class="thumb"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='${p.e}'"></div>
+      <div class="icon-tile" aria-hidden="true">${p.e || catIcon(p.cat)}</div>
       <h3>${p.name}</h3>
-      <p class="d">${p.d}</p>
-      <div class="u">${p.u}</div>
+      <div class="askprice">السعر عند الطلب</div>
       <div class="pricerow">
-        <div class="price"><b>${money(p.p)}</b><span class="cur">ج.م</span><span class="sug">سعر مقترح</span></div>
         ${q>0
           ? `<div class="step"><button onclick="dec('${p.id}')">−</button><span>${money(q)}</span><button onclick="inc('${p.id}')">+</button></div>`
           : `<button class="addone" onclick="inc('${p.id}')">أضف +</button>`}
@@ -549,7 +498,6 @@ function cartLines(){
     return p ? {p, q:cart[id]} : null;
   }).filter(Boolean);
 }
-function cartTotal(){ return cartLines().reduce((a,l)=>a + l.p.p*l.q, 0); }
 function renderCart(){
   const lines = cartLines();
   const box = $("#cartList");
@@ -560,19 +508,18 @@ function renderCart(){
   }
   box.innerHTML = lines.map(({p,q})=>`
     <div class="line-item">
-      <div class="nm">${p.name}<small>${p.u} · ${money(p.p)} ج.م للواحد</small></div>
+      <div class="nm">${p.name}<small>السعر عند الطلب</small></div>
       <div class="step"><button onclick="dec('${p.id}')">−</button><span>${money(q)}</span><button onclick="inc('${p.id}')">+</button></div>
       <button class="del" onclick="del('${p.id}')">حذف</button>
     </div>`).join("");
   $("#tItems").textContent = money(cartCount());
-  const tt = $("#tTotal"); if(tt) tt.textContent = money(cartTotal()) + " ج.م";
   $("#cartFoot").hidden = false;
 }
 function renderSummary(){
   const lines = cartLines();
   $("#coSummary").innerHTML = lines.length
-    ? "<b>طلبك:</b><br>" + lines.map(({p,q})=>`• ${p.name} — ${money(q)} × ${p.u} = ${money(p.p*q)} ج.م`).join("<br>")
-      + `<br><br><b>الإجمالي التقديري: ${money(cartTotal())} ج.م</b> + التوصيل<br><span style="color:#8a5a12">أسعار مقترحة — المحل بيأكدها قبل التحويل.</span>`
+    ? "<b>طلبك:</b><br>" + lines.map(({p,q})=>`• ${p.name} — الكمية: ${money(q)}`).join("<br>")
+      + `<br><br><b>السعر: عند الطلب</b><br><span style="color:#8a5a12">المحل بيكلمك ويأكد السعر النهائي قبل أي تحويل. التوصيل داخل طنطا.</span>`
     : "السلة فاضية.";
 }
 
@@ -659,8 +606,8 @@ $("#fCheckout").addEventListener("submit", function(ev){
 
   const ref = makeRef();
   const address = [area, v("street"), v("bldg")].filter(Boolean).join(" - ");
-  const items = lines.map(({p,q})=>`${p.name} — ${q} ${p.u} = ${p.p*q} ج.م`).join("\n")
-    + `\nالإجمالي التقديري: ${cartTotal()} ج.م (أسعار مقترحة لحد تأكيد المحل)`;
+  const items = lines.map(({p,q})=>`${p.name} — الكمية: ${q}`).join("\n")
+    + `\nالسعر: عند الطلب (المحل بيأكد السعر النهائي في المكالمة)`;
   const whenTxt = when ? when.replace("T"," الساعة ") : "";
   const o = {
     type:"طلب توصيل", ref, name, phone, address,
@@ -697,32 +644,8 @@ $("#fBooking").addEventListener("submit", function(ev){
   showDone(o);
 });
 
-/* ================== عرض اليوم ================== */
-function renderOffer(){
-  const box = $("#offerBox"); if(!box || !OFFER || !OFFER.p) return;
-  const save = Math.max(0, (OFFER.was||0) - OFFER.p);
-  box.innerHTML =
-    '<div class="ofhead"><b>\ud83d\udd25 عرض اليوم</b><span>لفترة محدودة</span></div>'+
-    '<div class="ofbody">'+
-      '<img src="'+OFFER.img+'" alt="'+OFFER.name+'" loading="lazy">'+
-      '<div class="ofinfo">'+
-        '<h3>'+OFFER.name+'</h3>'+
-        '<p class="ofd">'+OFFER.d+'</p>'+
-        '<div class="ofp">'+
-          '<span class="now">'+money(OFFER.p)+' <small>ج.م</small></span>'+
-          '<span class="lbl">سعر مقترح</span>'+
-          (OFFER.was? '<span class="was">'+money(OFFER.was)+' ج.م</span>' : '')+
-          (save? '<span class="save">وفّر '+money(save)+' ج.م</span>' : '')+
-        '</div>'+
-      '</div>'+
-    '</div>'+
-    '<div class="ofnote">المحل بيأكد السعر النهائي ورسوم التوصيل قبل أي تحويل.</div>'+
-    '<button class="ofbtn" onclick="addOffer()">اطلبه — ضيفه للسلة</button>';
-}
-function addOffer(){ inc(OFFER.id); toast("اتضاف عرض اليوم للسلة ✓"); }
-
 /* ================== init ================== */
-renderOffer(); renderTabs(); renderGrid(); renderCart(); updateBadges(); renderSummary();
+renderTabs(); renderGrid(); renderCart(); updateBadges(); renderSummary();
 $("#ftnote").textContent = "الأسعار والميعاد بيتأكدوا من المحل. " + new Date().getFullYear();
 </script>
 </body>
