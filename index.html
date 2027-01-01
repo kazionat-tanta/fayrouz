@@ -55,7 +55,7 @@
     background:linear-gradient(140deg,#0f8f83 0%,#127a70 55%,#0b6f66 100%);
     color:#fff;border-radius:22px;padding:20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden
   }
-  .hero .card.hasph{background:linear-gradient(180deg,rgba(8,64,59,.42),rgba(8,64,59,.86)),var(--hero) center/cover no-repeat}
+  .hero .card.hasph{background:linear-gradient(180deg,rgba(8,64,59,.18) 0%,rgba(8,64,59,.55) 45%,rgba(8,64,59,.88) 100%),var(--hero) center/cover no-repeat}
   .hero .card.hasph h1,.hero .card.hasph p{text-shadow:0 1px 10px rgba(0,0,0,.35)}
   .hero .card:after{
     content:"";position:absolute;inset:auto -40px -60px auto;width:190px;height:190px;border-radius:50%;
@@ -76,7 +76,7 @@
   .btn.block{width:100%}
   .btn:disabled{opacity:.5}
   /* ---------- info strip ---------- */
-  .strip{display:flex;gap:8px;margin:12px 0 4px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .strip{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
   .strip::-webkit-scrollbar{display:none}
   .pill{
     flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;
